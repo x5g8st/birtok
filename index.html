@@ -9,23 +9,8 @@
 <meta name="theme-color" content="#122117">
 
 <meta charset="UTF-8">
-<!-- GTM-PJ3NCTBN: opt-in basic consent mode; zero GTM network requests before analytics consent. -->
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){ window.dataLayer.push(arguments); }
-gtag('consent','default',{
-  analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'
-});
-window.SZASZ_GTM_ID = 'GTM-PJ3NCTBN';
-window.szaszLoadAnalytics = function () {
-  if (document.getElementById('szasz-gtm-script')) return;
-  gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-  window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
-  var js=document.createElement('script');js.async=true;js.id='szasz-gtm-script';
-  js.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(window.SZASZ_GTM_ID);
-  document.head.appendChild(js);
-};
-</script>
+<link rel="stylesheet" href="analytics-consent.css">
+<script src="analytics-consent.js" defer></script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Szász Családi Birtok | Csendes, természetközeli szállás Parádon, a Mátrában</title>
@@ -3037,34 +3022,6 @@ h3, .animal-philosophy h3, .exp-group h4, .parad-accordion summary { font-weight
     <button type="button" id="szasz-consent-accept">Elfogadom az analitikát</button>
   </div>
 </div>
-<style>
-.szasz-consent[hidden]{display:none!important}.szasz-consent{position:fixed;z-index:10030;bottom:16px;left:16px;right:16px;margin:auto;max-width:620px;padding:18px 20px;background:#162c26;color:#fff;border:1px solid #c9a84c;box-shadow:0 10px 38px #0006;border-radius:10px;font:inherit}
-.szasz-consent p{font-size:14px;line-height:1.65;margin:0 0 13px}.szasz-consent-actions{display:flex;gap:10px;flex-wrap:wrap}.szasz-consent button{font:inherit;font-size:14px;cursor:pointer;border-radius:5px;border:1px solid #d0b879;padding:10px 14px;background:transparent;color:#fff;min-height:44px}.szasz-consent button:last-child{background:#c9a84c;color:#13221d}.szasz-consent button:focus-visible,.szasz-privacy-link:focus-visible{outline:3px solid #fff;outline-offset:3px}.szasz-privacy-link{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;margin:10px 0;padding:5px;font:inherit;font-size:.82rem}
-</style>
-<script>
-(function(){
-  var KEY='szasz_analytics_consent_v1';
-  var panel=document.getElementById('szasz-analytics-consent');
-  var message=document.getElementById('szasz-consent-message');
-  var yes=document.getElementById('szasz-consent-accept');
-  var no=document.getElementById('szasz-consent-reject');
-  var settings=document.getElementById('szasz-cookie-settings');
-  var translations={
-    hu:['Az oldal látogatottságát kizárólag hozzájárulásával mérjük a Google Tag Manager segítségével. A foglalási érdeklődés mérés nélkül is működik.','Elutasítom','Elfogadom az analitikát','Süti beállítások','Analitikai sütik'],
-    en:['We use Google Tag Manager analytics only with your consent. Booking enquiries work without analytics.','Reject','Allow analytics','Cookie settings','Analytics consent'],
-    de:['Wir verwenden Analysen über Google Tag Manager nur mit Ihrer Einwilligung. Buchungsanfragen funktionieren auch ohne Analyse.','Ablehnen','Analyse erlauben','Cookie-Einstellungen','Analyse-Einwilligung']
-  };
-  function lang(){return translations[document.documentElement.lang] ? document.documentElement.lang : 'hu';}
-  function render(){var t=translations[lang()];message.textContent=t[0];no.textContent=t[1];yes.textContent=t[2];settings.textContent=t[3];panel.setAttribute('aria-label',t[4]);}
-  function getChoice(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
-  function setChoice(v){try{localStorage.setItem(KEY,v);}catch(e){}panel.hidden=true;if(v==='granted')window.szaszLoadAnalytics();else{gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});if(document.getElementById('szasz-gtm-script'))window.location.reload();}}
-  yes.addEventListener('click',function(){setChoice('granted');});
-  no.addEventListener('click',function(){setChoice('denied');});
-  settings.addEventListener('click',function(){render();panel.hidden=false;});
-  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  render();var choice=getChoice();if(choice==='granted')window.szaszLoadAnalytics();else if(choice!=='denied')panel.hidden=false;
-})();
-</script>
 <!-- Floating booking button: visible on desktop and mobile, localized by data-t -->
 <a href="#foglalas" class="concept-fab floating-booking-fab" aria-label="Foglalás">
   <span class="concept-fab-dot" aria-hidden="true"></span>

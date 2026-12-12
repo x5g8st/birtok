@@ -161,6 +161,8 @@ p,.hero p.lead,.vision-card p,.section-head p,.summary-card p,.gallery-card p,.c
 @media(max-width:760px){.hero h1{font-size:clamp(2rem,7.4vw,2.65rem);}.section-head h2,.vision-card h2{font-size:clamp(1.76rem,5.5vw,2.22rem);}.hero p.lead{font-size:1rem;}}
 
 </style>
+<link rel="stylesheet" href="analytics-consent.css">
+<script src="analytics-consent.js" defer></script>
 </head>
 <body>
 <header>
@@ -254,6 +256,14 @@ p,.hero p.lead,.vision-card p,.section-head p,.summary-card p,.gallery-card p,.c
     </div>
     <div class="footer-copy">© 2024 Szász Family Estate · Parád · Visual development concept</div>
   </div>
+  <button type="button" id="szasz-cookie-settings" class="szasz-privacy-link">Cookie settings</button>
 </footer>
+<div id="szasz-analytics-consent" class="szasz-consent" role="dialog" aria-label="Analytics consent" aria-modal="false" hidden>
+  <p id="szasz-consent-message">We use Google Tag Manager analytics only with your consent.</p>
+  <div class="szasz-consent-actions">
+    <button type="button" id="szasz-consent-reject">Reject</button>
+    <button type="button" id="szasz-consent-accept">Allow analytics</button>
+  </div>
+</div>
 </body>
 </html>
