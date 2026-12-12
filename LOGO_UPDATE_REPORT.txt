@@ -1,0 +1,1 @@
+A teljes, szöveges fehér logó (logo_full_white.svg) került a hero, footer és mobil menü pozíciókba. Flat FTP struktúra megtartva.

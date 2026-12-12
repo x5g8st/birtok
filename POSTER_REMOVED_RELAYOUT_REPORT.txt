@@ -1,0 +1,1 @@
+Poster images removed from all three concept pages. Concept pages restructured with responsive hero, vision card, summary cards, gallery grids, and WebP image references for faster loading. FTP-flat structure preserved.
