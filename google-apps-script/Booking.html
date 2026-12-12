@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Szász Családi Birtok | Foglalási érdeklődés</title>
+  <style>
+    :root { color-scheme: light; --bg:#f6f3ec; --text:#263229; --muted:#5c625b; --border:#c9c6ba; --gold:#9b8154; --green:#243b2d; }
+    * { box-sizing:border-box; }
+    html,body { width:100%; min-width:0; overflow-x:hidden; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; }
+    main { width:100%; max-width:850px; margin:0 auto; padding:clamp(16px,2.5vw,28px) clamp(14px,2.5vw,22px) 36px; }
+    h1 { margin:0 0 10px; font:normal clamp(24px,3.6vw,34px)/1.2 Georgia,serif; }
+    .intro { margin:0 0 22px; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px 20px; min-width:0; }
+    .grid>div { min-width:0; }
+    .wide { grid-column:1/-1; }
+    label { display:block; font-size:14px; font-weight:600; margin:0 0 6px; }
+    input,select,textarea { display:block; width:100%; min-width:0; padding:12px 13px; border:1px solid var(--border); border-radius:4px; background:#fff; color:var(--text); font:inherit; }
+    textarea { min-height:110px; resize:vertical; }
+    input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+    .checkbox-row { display:flex; align-items:flex-start; gap:11px; margin:1px 0 0; font-size:14px; }
+    .checkbox-row input { width:18px; height:18px; flex:none; margin:3px 0 0; }
+    .checkbox-row label { font-size:14px; font-weight:400; margin:0; }
+    a { color:#63512f; text-decoration:underline; text-underline-offset:3px; }
+    button { min-height:48px; padding:12px 25px; border:0; border-radius:4px; background:var(--green); color:#fff; font:600 15px/1.3 inherit; cursor:pointer; }
+    button:disabled { opacity:.6; cursor:wait; }
+    .hint { color:var(--muted); font-size:13px; margin:8px 0 0; }
+    #status { min-height:28px; margin:13px 0 0; font-weight:600; }
+    #status.error { color:#9d3026; }
+    #status.success { color:#1b603a; }
+    .honeypot { display:none!important; }
+    @media(max-width:600px) { main { padding:21px 14px 26px; } .grid { grid-template-columns:1fr; } .wide { grid-column:auto; } }
+  
+/* Quiet editorial form typography */
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; font-weight:300; line-height:1.65; }
+label {font-weight:400;}
+button {font-weight:400;letter-spacing:.06em;}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="heading">Foglalási érdeklődés</h1>
+  <p id="intro" class="intro">Minimum 2 éjszaka. Az érdeklődés nem jelent automatikus foglalást.</p>
+  <form id="bookingForm">
+    <div class="grid">
+      <div><label id="labelName" for="name">Név *</label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" minlength="2" required></div>
+      <div><label id="labelEmail" for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+      <div><label id="labelPhone" for="phone">Telefonszám</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="70"></div>
+      <div><label id="labelGuests" for="guests">Vendégek száma *</label><input id="guests" name="guests" type="number" min="1" max="18" step="1" value="2" required></div>
+      <div><label id="labelArrival" for="arrival">Érkezés *</label><input id="arrival" name="arrival" type="date" required></div>
+      <div><label id="labelDeparture" for="departure">Távozás *</label><input id="departure" name="departure" type="date" required></div>
+      <div class="wide">
+        <label id="labelExtra" for="extra">Pótágy / gyerekágy</label>
+        <select id="extra" name="extra">
+          <option value="0">Nem kérek</option>
+          <option value="1_potagy">1 pótágy</option>
+          <option value="2_potagy">2 pótágy</option>
+          <option value="1_gyerekagy">1 gyerekágy</option>
+          <option value="2_gyerekagy">2 gyerekágy</option>
+          <option value="1_potagy_1_gyerekagy">1 pótágy és 1 gyerekágy</option>
+        </select>
+      </div>
+      <div class="wide"><label id="labelMessage" for="message">Üzenet</label><textarea id="message" name="message" maxlength="2000"></textarea></div>
+      <div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="wide checkbox-row"><input id="readNotice" type="checkbox" required><label id="notice" for="readNotice">Elolvastam az <a href="https://szaszbirtok.hu/#adatkezeles" target="_blank" rel="noopener noreferrer">adatkezelési tájékoztatót</a>, és tudomásul veszem, hogy ez csak érdeklődés.</label></div>
+      <div class="wide"><button id="sendButton" type="submit">Érdeklődés elküldése</button><p id="status" role="status" aria-live="polite"></p><p id="footerHint" class="hint">Érkezés 16:00-tól, távozás 11:00-ig. Zajos rendezvény és buli nem megengedett.</p></div>
+    </div>
+  </form>
+</main>
+<script>
+(function () {
+  'use strict';
+  // A Code.gs doGet() függvénye beállítja a sablon lang változóját.
+  const requestedLanguage = <?!= JSON.stringify(lang) ?>;
+  const language = ['hu','en','de'].includes(requestedLanguage) ? requestedLanguage : 'hu';
+  const translations = {
+    hu: {
+      title:'Foglalási érdeklődés', intro:'Minimum 2 éjszaka. Ez nem automatikus foglalás; a visszaigazolás kizárólag az érdeklődés beérkezését igazolja.',
+      name:'Név *', email:'E-mail *', phone:'Telefonszám', guests:'Vendégek száma *', arrival:'Érkezés *', departure:'Távozás *', extra:'Pótágy / gyerekágy', message:'Üzenet',
+      extraOptions:['Nem kérek','1 pótágy','2 pótágy','1 gyerekágy','2 gyerekágy','1 pótágy és 1 gyerekágy'],
+      noticeStart:'Elolvastam az ',noticeLink:'adatkezelési tájékoztatót',noticeEnd:', és tudomásul veszem, hogy ez csak érdeklődés.',
+      send:'Érdeklődés elküldése', sending:'Küldés…', success:'Megkaptuk az érdeklődést. Azonosító: ', noReply:'Az érdeklődés beérkezett, de az automatikus e-mail nem volt elküldhető. Azonosító: ',
+      unavailable:'A kiválasztott időszak foglalt. Válasszon másik időpontot.', duplicate:'Ezt az érdeklődést már megkaptuk.', dates:'Legalább 2 éjszakát válasszon.', capacity:'16 fő felett további férőhelyet kell választani.',
+      error:'Az érdeklődést nem sikerült elküldeni. Kérjük, írjon a hello@szaszbirtok.hu címre.',hint:'Érkezés 16:00-tól, távozás 11:00-ig. Zajos rendezvény és buli nem megengedett.'
+    },
+    en: {
+      title:'Booking enquiry', intro:'Minimum stay: 2 nights. This is not an automatic reservation; the acknowledgement only confirms receipt of your enquiry.',
+      name:'Full name *',email:'Email address *',phone:'Phone number',guests:'Number of guests *',arrival:'Check-in date *',departure:'Check-out date *',extra:'Extra bed / cot',message:'Message',
+      extraOptions:['Not required','1 extra bed','2 extra beds','1 cot','2 cots','1 extra bed and 1 cot'],
+      noticeStart:'I have read the ',noticeLink:'privacy notice',noticeEnd:' and understand that this is an enquiry, not a confirmed booking.',
+      send:'Send enquiry',sending:'Sending…',success:'We have received your enquiry. Reference: ',noReply:'Your enquiry was received, but the automatic email could not be sent. Reference: ',
+      unavailable:'The selected dates are unavailable. Please choose different dates.',duplicate:'We have already received this enquiry.',dates:'Please select at least 2 nights.',capacity:'Extra accommodation must be selected for more than 16 guests.',
+      error:'We could not send your enquiry. Please email hello@szaszbirtok.hu.',hint:'Check-in from 16:00; check-out by 11:00. No parties or noisy events.'
+    },
+    de: {
+      title:'Buchungsanfrage',intro:'Mindestaufenthalt: 2 Nächte. Dies ist keine automatische Buchung; die Eingangsbestätigung bestätigt ausschließlich den Erhalt Ihrer Anfrage.',
+      name:'Vor- und Nachname *',email:'E-Mail-Adresse *',phone:'Telefonnummer',guests:'Anzahl der Gäste *',arrival:'Anreisedatum *',departure:'Abreisedatum *',extra:'Zustellbett / Kinderbett',message:'Nachricht',
+      extraOptions:['Nicht benötigt','1 Zustellbett','2 Zustellbetten','1 Kinderbett','2 Kinderbetten','1 Zustellbett und 1 Kinderbett'],
+      noticeStart:'Ich habe die ',noticeLink:'Datenschutzhinweise',noticeEnd:' gelesen und weiß, dass dies nur eine Anfrage und keine bestätigte Buchung ist.',
+      send:'Anfrage senden',sending:'Wird gesendet…',success:'Ihre Anfrage ist eingegangen. Referenz: ',noReply:'Ihre Anfrage ist eingegangen, aber die automatische E-Mail konnte nicht gesendet werden. Referenz: ',
+      unavailable:'Der gewählte Zeitraum ist nicht verfügbar. Bitte wählen Sie andere Daten.',duplicate:'Diese Anfrage ist bereits bei uns eingegangen.',dates:'Bitte wählen Sie mindestens 2 Nächte.',capacity:'Für mehr als 16 Gäste sind zusätzliche Schlafplätze auszuwählen.',
+      error:'Ihre Anfrage konnte nicht gesendet werden. Bitte schreiben Sie an hello@szaszbirtok.hu.',hint:'Check-in ab 16:00 Uhr, Check-out bis 11:00 Uhr. Keine Partys oder lauten Veranstaltungen.'
+    }
+  };
+  // Notify the host page about the form height. Allows an embedded iframe to avoid internal scrolling.
+  function notifyHeight() {
+    const height = Math.ceil(Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
+    try { window.top.postMessage({type:'SZASZ_BOOKING_HEIGHT',height:height},'https://szaszbirtok.hu'); } catch (_) {}
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(notifyHeight);
+    observer.observe(document.documentElement);
+    observer.observe(document.body);
+  }
+  window.addEventListener('load',notifyHeight);
+  window.addEventListener('resize',notifyHeight);
+  const t = translations[language];
+  const el = id => document.getElementById(id);
+  document.documentElement.lang = language;
+  document.title = 'Szász Családi Birtok | ' + t.title;
+  const labels = { heading:'title',intro:'intro',labelName:'name',labelEmail:'email',labelPhone:'phone',labelGuests:'guests',labelArrival:'arrival',labelDeparture:'departure',labelExtra:'extra',labelMessage:'message',sendButton:'send',footerHint:'hint' };
+  Object.keys(labels).forEach(id => { el(id).textContent = t[labels[id]]; });
+  Array.from(el('extra').options).forEach((option,index) => { option.textContent = t.extraOptions[index]; });
+  const notice = el('notice');
+  notice.replaceChildren(document.createTextNode(t.noticeStart));
+  const link = document.createElement('a');
+  link.href = 'https://szaszbirtok.hu/#adatkezeles';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = t.noticeLink;
+  notice.appendChild(link);
+  notice.appendChild(document.createTextNode(t.noticeEnd));
+
+  function dateISO(date) { return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-'); }
+  function addDays(dateString,days) { const [y,m,d] = dateString.split('-').map(Number); const date = new Date(y,m-1,d,12); date.setDate(date.getDate()+days); return dateISO(date); }
+  const form = el('bookingForm'), button = el('sendButton'), status = el('status');
+  const today = dateISO(new Date());
+  el('arrival').min = today;
+  function syncDeparture() {
+    const min = addDays(el('arrival').value || today,2);
+    el('departure').min = min;
+    if(el('departure').value && el('departure').value < min) el('departure').value = min;
+  }
+  el('arrival').addEventListener('change',syncDeparture);
+  syncDeparture();
+  function showStatus(message,type) { status.textContent = message; status.className = type || ''; notifyHeight(); }
+  form.addEventListener('submit',function (event) {
+    event.preventDefault();
+    if(!form.reportValidity()) return;
+    syncDeparture();
+    const arrival = el('arrival').value, departure = el('departure').value;
+    if(!arrival || !departure || departure < el('departure').min) { showStatus(t.dates,'error'); return; }
+    const payload = Object.fromEntries(new FormData(form).entries());
+    payload.lang = language;
+    payload.readNotice = el('readNotice').checked;
+    if(Number(payload.guests)>16 && payload.extra==='0') { showStatus(t.capacity,'error'); return; }
+    if(typeof google==='undefined' || !google.script || !google.script.run) { showStatus(t.error,'error'); return; }
+    button.disabled = true;
+    button.textContent = t.sending;
+    showStatus('','');
+    const finish = () => { button.disabled = false; button.textContent = t.send; };
+    google.script.run
+      .withSuccessHandler(function(response) {
+        finish();
+        if(response && response.ok) {
+          showStatus((response.code==='RECEIVED' ? t.success : t.noReply) + response.id,'success');
+          form.reset();
+          syncDeparture();
+        } else if(response && response.code==='UNAVAILABLE') showStatus(t.unavailable,'error');
+        else if(response && response.code==='DUPLICATE') showStatus(t.duplicate,'error');
+        else if(response && response.code==='DATES') showStatus(t.dates,'error');
+        else if(response && response.code==='CAPACITY') showStatus(t.capacity,'error');
+        else showStatus(t.error,'error');
+      })
+      .withFailureHandler(function() { finish(); showStatus(t.error,'error'); })
+      .submitInquiry(payload);
+  });
+})();
+</script>
+</body>
+</html>
