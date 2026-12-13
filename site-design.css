@@ -1,0 +1,37 @@
+/* Shared design tokens for the estate homepage and its three concept pages. */
+:root {
+  color-scheme: dark;
+  --forest: #1e3320;
+  --forest-mid: #243d28;
+  --forest-lt: #2d4a31;
+  --forest-dk: #162618;
+  --gold: #c9a84c;
+  --gold-lt: #dfc278;
+  --gold-dim: #9c7d35;
+  --cream: #f4efe5;
+  --beige: #d2c2a6;
+  --text-main: #e8e2d4;
+  --text-soft: #c0b090;
+  --line: rgba(201,168,76,.28);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --apple-ui: var(--sans);
+  --r: 3px;
+  --tr: .4s ease;
+  --szasz-copy-size: clamp(.94rem, .90rem + .17vw, 1rem);
+  --szasz-copy-leading: 1.74;
+  --szasz-control-size: .75rem;
+  --szasz-control-height: 44px;
+}
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
