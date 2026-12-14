@@ -8,4 +8,8 @@
 @media (min-width:1024px) {
   #main-content .container > .container-narrow,
   #main-content .container > .lang-content > .container-narrow {margin-inline-start:0;}
+  /* A classic scrollbar must reserve the same width on every template. */
+  ::-webkit-scrollbar {width:5px;}
+  ::-webkit-scrollbar-track {background:var(--forest-dk);}
+  ::-webkit-scrollbar-thumb {background:var(--gold-dim);border-radius:3px;}
 }
