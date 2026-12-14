@@ -9,7 +9,7 @@ test('Estate pages share one palette, type scale and focus contract', () => {
     const html = read(page);
     assert.equal((html.match(/href="site-design\.css\?v=typography-2"/g) || []).length, 1, page);
     assert.equal((html.match(/src="analytics-consent\.js"/g) || []).length, 1, page);
-    assert.match(html,/href="desktop-rail\.css\?v=1"/,page);
+    assert.match(html,/href="desktop-rail\.css\?v=2"/,page);
     assert.ok(!/--forest:\s*#|family=Inter/.test(html), page);
   }
   assert.match(read('site-design.css'), /:focus-visible/);
