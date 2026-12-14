@@ -49,3 +49,11 @@ test('the enquiry stays on the page without a new-tab fallback', () => {
   assert.match(book, /href="mailto:hello@szaszbirtok.hu"/);
   assert.doesNotMatch(html, /gas-direct-(?:open|link)|data-gas-help-lang/);
 });
+
+test('calendar is horizontally bounded and height is sized for six rows and mobile wrapping', () => {
+  assert.match(html, /\.availability-card\{max-width:52rem;margin:2rem auto/);
+  assert.match(html, /#szasz-availability-frame \{display:block;width:100%;height:496px;/);
+  assert.match(html, /@media\(max-width:640px\) \{#szasz-availability-frame \{height:520px;/);
+  assert.match(html, /@media\(max-width:440px\) \{#szasz-availability-frame \{height:544px;/);
+  assert.doesNotMatch(html, /#szasz-availability-frame \{[^}]*78vh/);
+});
