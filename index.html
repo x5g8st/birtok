@@ -2112,10 +2112,10 @@ footer a:hover { color: var(--cream) !important; }
 .booking-checkin-notice{margin:1rem 0 0;color:var(--cream);font-size:.87rem;line-height:1.6}
 /* Legal navigation remains visible without horizontal scrolling. */
 footer .compliance-links{display:flex;flex-flow:row wrap;justify-content:center;align-items:center;gap:.15rem clamp(.8rem,1.5vw,1.45rem);max-width:100%;padding:.75rem 1.25rem 1.2rem}
+footer .footer-col .compliance-links{justify-content:flex-start;gap:.05rem .85rem;padding:.65rem 0 0;margin-top:.7rem;border-top:1px solid var(--line);}
 footer .compliance-links a,footer .compliance-links button.szasz-privacy-link{display:inline-flex;max-width:100%;min-height:var(--szasz-control-height);align-items:center;text-decoration:none;border-bottom:0;font:inherit;font-size:clamp(.78rem,1vw,.88rem);line-height:1.35;letter-spacing:0;white-space:normal;margin:0;padding:.35rem .15rem;color:var(--gold-lt)!important;background:transparent;border:0;box-shadow:none}
 footer .compliance-links a:hover,footer .compliance-links button.szasz-privacy-link:hover{color:var(--cream)!important;text-decoration:none!important}
 footer .compliance-links a:focus-visible,footer .compliance-links button.szasz-privacy-link:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
-@media(max-width:800px){footer .compliance-links{justify-content:flex-start;padding-inline:1rem}}
 @media(max-width:600px){footer{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px));}}
 .footer-operator{color:var(--text-soft);margin-top:1.5rem}
 
@@ -2993,6 +2993,15 @@ button,.form-group input,.form-group textarea {font-family:var(--apple-ui);font-
         <li><a href="#adatkezeles" data-t="footer-adatkezeles" onclick="openLegal('adatkezeles');return false;">Adatkezelési tájékoztató</a></li>
         <li><a href="#cookie" data-t="footer-cookie" onclick="openLegal('cookie');return false;">Cookie tájékoztató</a></li>
       </ul>
+      <nav class="compliance-links" aria-label="Jogi és vendégtájékoztatók" data-t-aria="footer-compliance-aria">
+        <a href="#impresszum" data-t="footer-legal-impressum" onclick="openLegal('impresszum');return false;">Impresszum</a>
+        <a href="#aszf" data-t="footer-aszf" onclick="openLegal('aszf');return false;">ÁSZF</a>
+        <a href="#adatkezeles" data-t="footer-legal-privacy" onclick="openLegal('adatkezeles');return false;">Adatvédelem</a>
+        <a href="#cookie" data-t="footer-legal-cookies" onclick="openLegal('cookie');return false;">Sütik</a>
+        <a href="#kamerak" data-t="footer-legal-cameras" onclick="openLegal('kamerak');return false;">Kamerák</a>
+        <a href="#hazirend" data-t="footer-legal-house" onclick="openLegal('hazirend');return false;">Házirend</a>
+        <button type="button" id="szasz-cookie-settings" class="szasz-privacy-link">Süti beállítások</button>
+      </nav>
     </div>
     <div class="footer-col">
       <h5 data-t="footer-nav">Navigáció</h5>
@@ -3013,7 +3022,7 @@ button,.form-group input,.form-group textarea {font-family:var(--apple-ui);font-
     <p data-t="footer-copy">© 2024 Szász Családi Birtok · Parád · Minden jog fenntartva.</p>
     <p data-t="footer-tagline">Prémium természetközeli elvonulás a Mátrában · Ilona-völgy</p>
   </div>
-<nav class="compliance-links" aria-label="Jogi és vendégtájékoztatók" data-t-aria="footer-compliance-aria"><a href="#impresszum" data-t="footer-legal-impressum" onclick="openLegal('impresszum');return false;">Impresszum</a><a href="#aszf" data-t="footer-aszf" onclick="openLegal('aszf');return false;">ÁSZF</a><a href="#adatkezeles" data-t="footer-legal-privacy" onclick="openLegal('adatkezeles');return false;">Adatvédelem</a><a href="#cookie" data-t="footer-legal-cookies" onclick="openLegal('cookie');return false;">Sütik</a><a href="#kamerak" data-t="footer-legal-cameras" onclick="openLegal('kamerak');return false;">Kamerák</a><a href="#hazirend" data-t="footer-legal-house" onclick="openLegal('hazirend');return false;">Házirend</a><button type="button" id="szasz-cookie-settings" class="szasz-privacy-link">Süti beállítások</button></nav></footer>
+</footer>
 <div id="szasz-analytics-consent" class="szasz-consent" role="dialog" aria-label="Analitikai sütik" aria-modal="false" hidden>
   <p id="szasz-consent-message">Az oldal látogatottságát csak az Ön hozzájárulásával mérjük a Google Tag Manager segítségével. A foglalási érdeklődés enélkül is elküldhető.</p>
   <div class="szasz-consent-actions">

@@ -23,3 +23,13 @@ test('footer menu marks are decorative, compact, and support high contrast',()=>
   assert.match(css,/border-color: LinkText/);
   assert.doesNotMatch(css,/footer[^{}]*\.footer-contact[^{}]*::before/);
 });
+
+test('the legal links and the cookie settings are nested under the Legal column',()=>{
+  const footer=read('index.html').split('<footer class="estate-footer">')[1].split('</footer>')[0];
+  const legal=footer.split('data-t="footer-jogi"')[1].split('</div>')[0];
+  const row=legal.split('<nav class="compliance-links"')[1]?.split('</nav>')[0];
+  assert.ok(row);
+  assert.equal((row.match(/<a href="#/g)||[]).length,6);
+  assert.equal((footer.match(/id="szasz-cookie-settings"/g)||[]).length,1);
+  assert.match(row,/id="szasz-cookie-settings"/);
+});
