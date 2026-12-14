@@ -2963,37 +2963,11 @@ h3, .animal-philosophy h3, .exp-group h4, .parad-accordion summary { font-weight
       <!-- JOBB: vizuális -->
       <div class="helyszin-map-wrap">
         <figure class="estate-location-map" aria-labelledby="estate-map-caption">
-          <svg class="estate-location-map__art" viewBox="0 0 760 408" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="estate-map-land" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stop-color="#293d2d"/>
-                <stop offset="1" stop-color="#15271e"/>
-              </linearGradient>
-              <pattern id="estate-map-grid" width="36" height="36" patternUnits="userSpaceOnUse">
-                <path d="M36 0H0V36" fill="none" stroke="#d3ba7b" stroke-opacity=".13"/>
-              </pattern>
-            </defs>
-            <rect width="760" height="408" fill="url(#estate-map-land)"/>
-            <rect width="760" height="408" fill="url(#estate-map-grid)"/>
-            <g fill="none" stroke="#c6a960" stroke-width="2" opacity=".29">
-              <path d="M-50 97C107 63 156 153 240 101S426-5 508 69 686 76 775-14"/>
-              <path d="M-45 125C109 89 153 185 260 121S427 20 505 96 676 106 804 7"/>
-              <path d="M-38 157C130 110 169 213 274 154S428 52 513 130 678 134 809 40"/>
-              <path d="M-43 193C142 143 185 250 292 185S421 93 523 164 672 166 810 74"/>
-              <path d="M-43 233C171 170 200 287 320 214S433 129 536 194 681 205 810 115"/>
-              <path d="M-44 285C167 227 221 326 339 262S446 180 555 242 679 256 809 158"/>
-              <path d="M-45 325C176 267 234 364 354 306S451 220 564 280 696 297 812 203"/>
-              <path d="M-45 372C197 317 259 411 371 348S470 268 579 326 703 344 818 247"/>
-            </g>
-            <circle cx="380" cy="199" r="67" fill="#e1c77f" fill-opacity=".08" stroke="#e1c77f" stroke-opacity=".58" stroke-dasharray="4 7"/>
-            <circle cx="380" cy="199" r="47" fill="#1c3124" stroke="#e1c77f" stroke-width="1.5"/>
-            <path d="M380 170a17 17 0 0 0-17 17c0 12 17 34 17 34s17-22 17-34a17 17 0 0 0-17-17zm0 10a7 7 0 1 1 0 14 7 7 0 0 1 0-14z" fill="#e1c77f" fill-rule="evenodd"/>
-            <text x="380" y="306" text-anchor="middle" fill="#fbf4df" font-family="system-ui,sans-serif" font-size="33" font-weight="650">Parád · Ilona-völgy</text>
-            <text x="380" y="345" text-anchor="middle" fill="#ebcf8e" font-family="system-ui,sans-serif" font-size="24">47.9143605° N · 20.0584472° E</text>
-          </svg>
+          <img class="estate-location-map__art" src="szaszbirtok-helyszin-terkep.svg" width="720" height="600" alt="" decoding="async">
           <figcaption class="estate-location-map__caption" id="estate-map-caption">
-            <span data-t="map-schematic-note">A birtok helye: Parád, Ilona-völgy. Sematikus térkép, nem méretarányos.</span>
+            <span data-t="map-location-note">A jelölő a Szász Családi Birtokot mutatja Parádon, az Ilona-völgyben.</span>
             <a href="https://www.google.com/maps/dir/?api=1&amp;destination=47.9143605,20.0584472" target="_blank" rel="noopener noreferrer" data-t="map-directions-link">Útvonaltervezés a Google Térképen</a>
+            <a class="estate-location-map__credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
           </figcaption>
         </figure>
       </div>
@@ -3228,7 +3202,7 @@ document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); })
       'zaro-l1':'Ahol lelassulsz.','zaro-l2':'Ahol kapcsolódsz.','zaro-l3':'Ahol feltöltődsz.',
       'zaro-strong':'És ahova vissza akarsz térni.','btn-zaro':'Érdeklődés küldése',
       'map-eyebrow':'Kapcsolat és megközelítés','map-title':'Szász Családi Birtok',
-      'map-address':'Ilona-völgy<br>Parád, 3240<br>Heves megye, Magyarország','map-hint':'Térkép megnyitása','map-schematic-note':'A birtok helye: Parád, Ilona-völgy. Sematikus térkép, nem méretarányos.','map-directions-link':'Útvonaltervezés a Google Térképen',
+      'map-address':'Ilona-völgy<br>Parád, 3240<br>Heves megye, Magyarország','map-hint':'Térkép megnyitása','map-location-note':'A jelölő a Szász Családi Birtokot mutatja Parádon, az Ilona-völgyben.','map-directions-link':'Útvonaltervezés a Google Térképen',
       'footer-email-label':'Hivatalos email:',
       'footer-phone-label':'Telefon:',
       'footer-operator-label':'Üzemeltető:',
@@ -3317,7 +3291,7 @@ document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); })
       'zaro-l1':'Where you slow down.','zaro-l2':'Where you connect.','zaro-l3':'Where you recharge.',
       'zaro-strong':'And where you want to return.','btn-zaro':'Send an inquiry',
       'map-eyebrow':'Contact and directions','map-title':'Szász Family Estate',
-      'map-address':'Ilona Valley<br>Parád, 3240<br>Heves County, Hungary','map-hint':'Open map','map-schematic-note':'Estate location: Parád, Ilona Valley. Schematic map, not to scale.','map-directions-link':'Get directions in Google Maps',
+      'map-address':'Ilona Valley<br>Parád, 3240<br>Heves County, Hungary','map-hint':'Open map','map-location-note':'The pin marks the Szász Family Estate in Ilona Valley, Parád.','map-directions-link':'Get directions in Google Maps',
       'footer-email-label':'Official email:',
       'footer-phone-label':'Phone:',
       'footer-operator-label':'Operator:',
@@ -3401,7 +3375,7 @@ document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); })
       'p-fontos-2':'Allgemeine Geschäftsbedingungen, Datenschutzerklärung und Cookie-Hinweise werden Teil des Buchungsprozesses sein. Rechnungsstellung über Billingo.',
       'zaro-eyebrow':'Szász Familienanwesen · Parád · Mátra','zaro-title':'Kein Ort.<br><em>Ein Zustand.</em>',
       'zaro-l1':'Wo man langsamer wird.','zaro-l2':'Wo man sich verbindet.','zaro-l3':'Wo man auftankt.','zaro-strong':'Und wohin man zurückkehren möchte.','btn-zaro':'Anfrage senden',
-      'map-eyebrow':'Kontakt und Anfahrt','map-title':'Szász Familienanwesen','map-address':'Ilona-Tal<br>Parád, 3240<br>Komitat Heves, Ungarn','map-hint':'Karte öffnen','map-schematic-note':'Lage des Anwesens: Parád, Ilona-Tal. Schematische Karte, nicht maßstabsgetreu.','map-directions-link':'Route in Google Maps planen',
+      'map-eyebrow':'Kontakt und Anfahrt','map-title':'Szász Familienanwesen','map-address':'Ilona-Tal<br>Parád, 3240<br>Komitat Heves, Ungarn','map-hint':'Karte öffnen','map-location-note':'Die Markierung zeigt das Szász Familienanwesen im Ilona-Tal bei Parád.','map-directions-link':'Route in Google Maps planen',
       'footer-email-label':'Offizielle E-Mail:',
       'footer-phone-label':'Telefon:',
       'footer-operator-label':'Betreiber:',
@@ -3855,6 +3829,7 @@ window.SZASZ_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxwmfhAiq
 .estate-location-map__art {display:block;width:100%;height:auto;}
 .estate-location-map__caption {display:grid;gap:.45rem;padding:clamp(.8rem,2vw,1.2rem);font:400 .9rem/1.5 var(--apple-ui);color:var(--cream);}
 .estate-location-map__caption a,.booking-trust-link {color:var(--gold-lt);text-decoration:underline;text-underline-offset:.2em;display:inline-flex;align-items:center;min-height:44px;width:fit-content;}
+.estate-location-map__caption .estate-location-map__credit {font-size:.75rem;color:var(--cream);}
 .estate-location-map__caption a:focus-visible,.booking-trust-link:focus-visible {outline:2px solid var(--cream);outline-offset:3px;}
 @media(max-width:640px) {#szasz-availability-frame {height:520px;}}
 @media(max-width:440px) {#szasz-availability-frame {height:544px;}}
