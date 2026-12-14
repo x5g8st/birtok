@@ -2045,7 +2045,7 @@ img{content-visibility:auto}
 .booking-note{grid-column:1/-1;color:var(--text-soft);margin-top:-.2rem}
 
 /* Availability calendar + radio-like extra bed checkboxes */
-.availability-card{margin:2rem 0 1.4rem;padding:1.35rem 1.45rem;border:1px solid rgba(201,168,76,.22);background:rgba(10,18,12,.20);border-radius:var(--r)}
+.availability-card{max-width:52rem;margin:2rem auto 1.4rem;padding:clamp(.65rem,2vw,1rem);border:1px solid rgba(201,168,76,.22);background:rgba(10,18,12,.20);border-radius:var(--r)}
 .availability-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1rem}
 .availability-title{font-family:var(--serif);font-size:1.45rem;font-weight:400;color:var(--cream);line-height:1.15;margin:0}
 .availability-sub{font-size:.88rem;color:var(--text-soft);line-height:1.65;margin:.45rem 0 0}
@@ -2073,7 +2073,7 @@ img{content-visibility:auto}
 .extra-choice input{width:17px!important;height:17px!important;min-width:17px;margin-top:.13rem;accent-color:var(--gold)}
 .extra-choice:has(input:checked){border-color:var(--gold);background:rgba(201,168,76,.12);color:var(--cream)}
 @media(max-width:980px){.availability-grid{grid-template-columns:1fr}.availability-head{align-items:flex-start}.calendar-month{max-width:430px;width:100%;margin:0 auto}.extra-choice-group{grid-template-columns:1fr}}
-@media(max-width:600px){.availability-card{padding:1.1rem}.availability-head{flex-direction:column}.availability-controls{align-self:flex-end}.calendar-day{min-height:32px;font-size:.74rem}}
+@media(max-width:600px){.availability-head{flex-direction:column}.availability-controls{align-self:flex-end}.calendar-day{min-height:32px;font-size:.74rem}}
 
 @media(max-width:760px){.parad-mini-grid{grid-template-columns:1fr}.parad-accordion summary{font-size:1.05rem;padding:1rem}.parad-panel{padding:0 1rem 1.1rem}}
 
@@ -3839,7 +3839,8 @@ window.SZASZ_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxwmfhAiq
 #gas-booking-open {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; min-height:44px;padding:12px 20px; background:var(--gold);color:var(--forest-dk);border:0;border-radius:4px;cursor:pointer;}
 
 .availability-frame-wrap {width:100%; min-width:0; border:1px solid rgba(201,168,76,.28); border-radius:var(--r); overflow:hidden; background:var(--forest-mid);}
-#szasz-availability-frame {display:block;width:100%;height:clamp(600px,78vh,730px);border:0;}
+/* Allow six calendar rows; add room only where headings and notes wrap. */
+#szasz-availability-frame {display:block;width:100%;height:496px;border:0;}
 .sentence-lines span {display:block;text-wrap:pretty;}
 .sentence-lines span + span {margin-top:.25em;}
 .sentence-lines[hidden] {display:none!important;}
@@ -3857,7 +3858,8 @@ window.SZASZ_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxwmfhAiq
 .estate-location-map__caption {display:grid;gap:.45rem;padding:clamp(.8rem,2vw,1.2rem);font:400 .9rem/1.5 var(--apple-ui);color:var(--cream);}
 .estate-location-map__caption a,.booking-trust-link {color:var(--gold-lt);text-decoration:underline;text-underline-offset:.2em;display:inline-flex;align-items:center;min-height:44px;width:fit-content;}
 .estate-location-map__caption a:focus-visible,.booking-trust-link:focus-visible {outline:2px solid var(--cream);outline-offset:3px;}
-@media(max-width:600px) {#szasz-availability-frame {height:660px;}}
+@media(max-width:640px) {#szasz-availability-frame {height:520px;}}
+@media(max-width:440px) {#szasz-availability-frame {height:544px;}}
 </style>
 <script id="szasz-availability-locale">
 (function () {
