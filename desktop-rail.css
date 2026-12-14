@@ -1,0 +1,11 @@
+/* Shared content edges for the estate homepage and translated concept pages. */
+:root {
+  --szasz-content-max: 1140px;
+  --szasz-desktop-gutter: 2rem;
+}
+
+/* Keep a readable text measure while snapping full-width panels to both edges. */
+@media (min-width:1024px) {
+  #main-content .container > .container-narrow,
+  #main-content .container > .lang-content > .container-narrow {margin-inline-start:0;}
+}
