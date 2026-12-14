@@ -57,3 +57,11 @@ test('calendar is horizontally bounded and height is sized for six rows and mobi
   assert.match(html, /@media\(max-width:440px\) \{#szasz-availability-frame \{height:544px;/);
   assert.doesNotMatch(html, /#szasz-availability-frame \{[^}]*78vh/);
 });
+
+test('the estate map is a first-party road map with visible source and directions', () => {
+  const section = html.slice(html.indexOf('<section id="kapcsolat"'), html.indexOf('<footer class="estate-footer"'));
+  assert.match(section, /src="szaszbirtok-helyszin-terkep\.svg" width="720" height="600"/);
+  assert.match(section, /https:\/\/www\.openstreetmap\.org\/copyright/);
+  assert.match(section, /destination=47\.9143605,20\.0584472/);
+  assert.doesNotMatch(section, /<iframe|Sematikus|map-schematic-note/);
+});
