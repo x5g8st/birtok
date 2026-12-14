@@ -7,7 +7,7 @@ const concepts = ['koncepcio.html', 'concept.html', 'konzept.html'];
 test('Estate pages share one palette, type scale and focus contract', () => {
   for (const page of ['index.html', ...concepts]) {
     const html = read(page);
-    assert.equal((html.match(/href="site-design\.css"/g) || []).length, 1, page);
+    assert.equal((html.match(/href="site-design\.css\?v=typography-2"/g) || []).length, 1, page);
     assert.equal((html.match(/src="analytics-consent\.js"/g) || []).length, 1, page);
     assert.ok(!/--forest:\s*#|family=Inter/.test(html), page);
   }
@@ -17,7 +17,7 @@ test('Estate pages share one palette, type scale and focus contract', () => {
 test('Translated concept pages use one layout and flag only their own language', () => {
   for (const page of concepts) {
     const html = read(page);
-    assert.match(html, /href="concept-layout\.css"/);
+    assert.match(html, /href="concept-layout\.css\?v=typography-2"/);
     assert.doesNotMatch(html, /<style\b/);
     const selected = html.match(/<a href="([^"]+)" class="active" aria-current="page">/g) || [];
     assert.deepEqual(selected, [`<a href="${page}" class="active" aria-current="page">`]);
@@ -31,4 +31,22 @@ test('Booking and consent controls remain present without preloaded forms', () =
   const iframe = html.match(/<iframe id="gas-booking-frame"[^>]+>/)?.[0];
   assert.ok(iframe);
   assert.doesNotMatch(iframe, /\ssrc=/);
+});
+
+test('navigation and corresponding titles and descriptions use shared type roles', () => {
+  const tokens=read('site-design.css'), home=read('index.html'), concept=read('concept-layout.css');
+  for(const name of ['nav-size','nav-expanded-size','language-size','page-title-size','section-title-size','copy-size','copy-leading']) {
+    assert.match(tokens,new RegExp('--szasz-'+name+':'));
+  }
+  assert.match(home,/nav#main-nav a\{[^}]*font-size:var\(--szasz-nav-size\)/);
+  assert.match(home,/\.mobile-menu a\{[^}]*font-size:var\(--szasz-nav-expanded-size\)/);
+  assert.match(concept,/\.back-link\{[^}]*font-size:var\(--szasz-nav-size\)/);
+  for(const sheet of [home,concept]) {
+    assert.match(sheet,/\.hero h1[^{}]*\{[^}]*font-size:var\(--szasz-page-title-size\)/);
+    assert.match(sheet,/font-size:var\(--szasz-section-title-size\)/);
+    assert.match(sheet,/font-size:var\(--szasz-copy-size\)[^}]*line-height:var\(--szasz-copy-leading\)/);
+    assert.match(sheet,/font-size:var\(--szasz-language-size\)/);
+    assert.doesNotMatch(sheet,/:lang\((hu|en|de)\)[^{}]*\{[^}]*font-size/);
+  }
+  assert.doesNotMatch(concept,/\.hero p\.lead\{[^}]*font-size:1rem/);
 });
