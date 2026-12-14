@@ -1,0 +1,41 @@
+/* A restrained estate footer treatment shared by each public page. */
+footer.estate-footer {
+  position: relative;
+  background-color: var(--forest);
+  background-image:
+    radial-gradient(ellipse at 50% 0, rgb(201 168 76 / .065), transparent 62%),
+    linear-gradient(180deg, var(--forest-mid), var(--forest) 64%, var(--forest-dk));
+  border-top: 1px solid rgb(201 168 76 / .22);
+}
+footer.estate-footer::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: -1px 0 auto;
+  width: min(16rem, 55%);
+  height: 7px;
+  margin-inline: auto;
+  background:
+    linear-gradient(45deg, var(--gold-dim), var(--gold-lt)) center / 6px 6px no-repeat,
+    linear-gradient(90deg, transparent, var(--gold-dim) 44%, var(--gold-dim) 56%, transparent) center top / 100% 1px no-repeat;
+  clip-path: polygon(0 0, 100% 0, 100% 1px, calc(50% + 4px) 1px, 50% 100%, calc(50% - 4px) 1px, 0 1px);
+}
+footer.estate-footer .footer-col h5::after {
+  content: "";
+  display: block;
+  width: 1.65rem;
+  height: 1px;
+  margin-block-start: .55rem;
+  background: linear-gradient(90deg, var(--gold-dim), transparent);
+}
+footer.estate-footer .footer-bottom {
+  border-top-color: rgb(201 168 76 / .22);
+}
+footer.estate-footer .footer-bottom p {
+  color: var(--text-soft);
+}
+@media (forced-colors: active) {
+  footer.estate-footer::before, footer.estate-footer .footer-col h5::after {
+    display: none;
+  }
+}
