@@ -129,3 +129,16 @@ p,.hero p.lead,.vision-card p,.section-head p,.summary-card p,.gallery-card p,.c
 .btn,.back-link,.lang-switch a {font-family:var(--sans);font-weight:400;letter-spacing:.08em;}
 .btn {font-size:var(--szasz-control-size);min-height:var(--szasz-control-height);background:var(--gold);border-color:var(--gold);color:var(--forest-dk);text-align:center;}
 .btn:hover {background:var(--gold-lt);}
+
+/* Concept panels use the same outer edges as the home page.
+   Only the introductory hero stands on the rail; cards keep their inner padding. */
+@media (min-width:1024px) {
+  main, footer.estate-footer {padding-inline:var(--szasz-desktop-gutter);}
+  main > .container, footer.estate-footer > .footer-inner {max-width:var(--szasz-content-max);}
+  .hero > div:first-child {
+    padding-inline:0;
+    background:none;
+    border-color:transparent;
+    border-inline:0;
+  }
+}

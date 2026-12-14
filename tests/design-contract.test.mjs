@@ -9,6 +9,7 @@ test('Estate pages share one palette, type scale and focus contract', () => {
     const html = read(page);
     assert.equal((html.match(/href="site-design\.css\?v=typography-2"/g) || []).length, 1, page);
     assert.equal((html.match(/src="analytics-consent\.js"/g) || []).length, 1, page);
+    assert.match(html,/href="desktop-rail\.css\?v=1"/,page);
     assert.ok(!/--forest:\s*#|family=Inter/.test(html), page);
   }
   assert.match(read('site-design.css'), /:focus-visible/);
@@ -17,7 +18,7 @@ test('Estate pages share one palette, type scale and focus contract', () => {
 test('Translated concept pages use one layout and flag only their own language', () => {
   for (const page of concepts) {
     const html = read(page);
-    assert.match(html, /href="concept-layout\.css\?v=typography-2"/);
+    assert.match(html, /href="concept-layout\.css\?v=desktop-rail-3"/);
     assert.doesNotMatch(html, /<style\b/);
     const selected = html.match(/<a href="([^"]+)" class="active" aria-current="page">/g) || [];
     assert.deepEqual(selected, [`<a href="${page}" class="active" aria-current="page">`]);
@@ -52,9 +53,12 @@ test('navigation and corresponding titles and descriptions use shared type roles
 });
 
 test('desktop introductions start on the main rail without widening copy or moving mobile', () => {
-  const home=read('index.html');
+  const home=read('index.html'), shared=read('desktop-rail.css'), concept=read('concept-layout.css');
   assert.match(home,/\.container-narrow\{max-width:800px;margin:0 auto\}/);
-  assert.match(home,/@media \(min-width:1024px\)\{\s*#main-content \.container > \.container-narrow,\s*#main-content \.container > \.lang-content > \.container-narrow \{margin-inline-start:0;\}/);
+  assert.match(shared,/@media \(min-width:1024px\) \{\s*#main-content \.container > \.container-narrow,\s*#main-content \.container > \.lang-content > \.container-narrow \{margin-inline-start:0;\}/);
+  assert.match(shared,/--szasz-content-max: 1140px/);
+  assert.match(concept,/main > \.container, footer\.estate-footer > \.footer-inner \{max-width:var\(--szasz-content-max\)/);
+  assert.match(home,/<\/div>\s*<p class="booking-exclusive-note"[^>]*>[^<]+<\/p>\s*<div class="booking-layout">/);
   for (const id of ['parad','elmenyek','helyszin','fontos','foglalas']) {
     assert.match(home,new RegExp('<section id="'+id+'"[^>]*>\\s*<div class="container">\\s*<div class="[^"]*container-narrow'));
   }

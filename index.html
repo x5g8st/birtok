@@ -10,6 +10,7 @@
 
 <meta charset="UTF-8">
 <link rel="stylesheet" href="site-design.css?v=typography-2">
+  <link rel="stylesheet" href="desktop-rail.css?v=1">
 <link rel="stylesheet" href="analytics-consent.css">
 <link rel="stylesheet" href="footer-design.css?v=3">
 <script src="analytics-consent.js" defer></script>
@@ -364,14 +365,9 @@ nav#main-nav a:hover{color:var(--gold)}
 .btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
 
 /* ── SECTIONS ── */
-section{padding:4.5rem 2rem}
-.container{max-width:1140px;margin:0 auto}
+section{padding:4.5rem var(--szasz-desktop-gutter)}
+.container{max-width:var(--szasz-content-max);margin:0 auto}
 .container-narrow{max-width:800px;margin:0 auto}
-/* Keep readable text widths, but align standalone introductions to the desktop content rail. */
-@media (min-width:1024px){
-  #main-content .container > .container-narrow,
-  #main-content .container > .lang-content > .container-narrow {margin-inline-start:0;}
-}
 
 .section-label{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.3rem;display:block}
 h2{font-family:var(--serif);font-size:clamp(2.1rem,4.5vw,3.8rem);font-weight:300;line-height:1.12;color:var(--cream);margin-bottom:1.4rem}
@@ -654,6 +650,8 @@ p{color:var(--text-soft);font-size:1.3rem;line-height:1.88;margin-bottom:1rem}
 .form-alt-contact{text-align:center;margin-top:2rem;font-size:.9rem;color:var(--text-soft)}
 .form-alt-contact a{color:var(--gold);text-decoration:none}
 .form-alt-contact a:hover{color:var(--gold-lt)}
+@media(max-width:1023.98px){#fontos .info-box{max-width:800px;margin-inline:auto;}}
+@media(min-width:1024px){#fontos .info-box p{max-width:800px;}}
 .info-box{background:rgba(255,255,255,.02);border:1px solid rgba(201,168,76,.12);border-radius:var(--r);padding:2.8rem}
 
 /* ── ZÁRÓ ── */
@@ -2032,6 +2030,7 @@ img{content-visibility:auto}
 
 
 .booking-exclusive-note{margin-top:1rem;padding:1rem 1.15rem;border:1px solid rgba(201,168,76,.28);border-radius:18px;background:rgba(10,18,12,.28);color:var(--cream);font-size:.98rem;line-height:1.75}
+@media(max-width:1023.98px){.booking-exclusive-note{max-width:800px;margin-inline:auto;}}
 .booking-exclusive-note::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(201,168,76,.12);margin-right:.55rem;vertical-align:middle}
 
 /* Parád heritage accordion + booking refinements */
@@ -2844,10 +2843,10 @@ button,.form-group input,.form-group textarea {font-family:var(--apple-ui);font-
     <div class="container-narrow fade-in">
       <span class="section-label" data-t="label-fontos">Fontos információk</span>
       <h2 id="fontos-h2" data-t="h2-fontos">Természetes környezet,<br><em>felelős részvétel</em></h2>
-      <div class="info-box">
+    </div>
+    <div class="info-box">
         <p data-t="p-fontos-1">A birtok élő természeti és állattartó környezetben működik. A vendégek az állatokkal való interakcióban, az etetésben, a patak, medence, jacuzzi, szauna, kandalló, játszótér és erdei környezet használatában a mindenkori házirend és biztonsági szabályok betartásával vehetnek részt.</p>
         <p data-t="p-fontos-2">Az ÁSZF, adatkezelési tájékoztató és cookie tájékoztató a foglalási folyamat részeként lesz elérhető. Számlázás: Billingo rendszeren keresztül.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -2876,8 +2875,8 @@ button,.form-group input,.form-group textarea {font-family:var(--apple-ui);font-
       <h2 id="foglalas-h2" data-t="h2-foglalas">Lépj ki<br><em>a zajból</em></h2>
       <p data-t="p-foglalas">A Szász Családi Birtok prémium, természetközeli élményként épül, limitált vendégszámmal és személyes atmoszférával. A foglalás minimum 2 éjszakára történik.</p>
       <p class="booking-note" data-t="p-foglalas-note">Az érdeklődéseket személyesen egyeztetjük. A végleges árakat és az elérhetőséget az üzemeltető erősíti meg.</p>
-      <p class="booking-exclusive-note" data-t="p-booking-exclusive">Minden foglalás az egész birtokra szól: a vendégek a szálláshelyet kizárólagosan használják, más idegen vendég nincs jelen.</p>
     </div>
+    <p class="booking-exclusive-note" data-t="p-booking-exclusive">Minden foglalás az egész birtokra szól: a vendégek a szálláshelyet kizárólagosan használják, más idegen vendég nincs jelen.</p>
 
     <div class="booking-layout">
     <div class="availability-card" id="availability" aria-labelledby="availability-title">
