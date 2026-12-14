@@ -17,10 +17,28 @@ test('the in-page map is not behind a disclosure or a third-party iframe', () =>
 });
 test('check-in is explained in all languages and booking doesn’t collect ID', () => {
   const notice=book.match(/id="booking-checkin-notice"[^>]*>(.*?)<\/div>/s)[1];
-  for(const lang of ['hu','en','de']) assert.match(notice,new RegExp('data-policy-lang="'+lang+'"[^>]*>[^<]*14[^<]*'));
+  for(const lang of ['hu','en','de']) {
+    const block=notice.split('data-policy-lang="'+lang+'"')[1].split('</p>')[0];
+    assert.match(block, /<span>[^<]*14[^<]*<\/span>/);
+    assert.equal((block.match(/<span>/g)||[]).length,4);
+  }
   assert.doesNotMatch(book, /Google Apps Script|<input[^>]+name="(?:passport|identity|document)/i);
-  for(const lang of ['hu','en','de']) assert.match(book,new RegExp('data-gas-consent-lang="'+lang+'"[^>]*>[^<]+<a[^>]+href="#adatkezeles"'));
+  for(const lang of ['hu','en','de']) assert.match(book,new RegExp('data-gas-consent-lang="'+lang+'"[^>]*>[\\s\\S]*?<a[^>]+href="#adatkezeles"'));
   const trust=html.split('<section id="adatkezeles"')[1].split('</section>')[0];
   assert.equal((trust.match(/<h2>3\. Trust Center · /g)||[]).length,3);
   assert.equal((trust.match(/Google Apps Script/g)||[]).length,3);
+});
+
+test('the calendar legend follows the iframe and explains the existing cross marker', () => {
+  const pos=book.indexOf('class="availability-key"');
+  assert.ok(pos>book.indexOf('</iframe>'));
+  const key=book.slice(pos,book.indexOf('id="inquiry-section"'));
+  assert.match(key, /class="availability-mark is-booked" aria-hidden="true">×/);
+  assert.match(key, /data-t="availability-booked">Foglalt/);
+  assert.match(key, /data-t="availability-open">Szabadnak jelzett nap/);
+  assert.match(key, /data-t="availability-past">Elmúlt nap/);
+  for(const name of ['availability-key','availability-booked','availability-open','availability-past','availability-confirm']) {
+    assert.equal(html.split("'"+name+"':").length-1,3);
+  }
+  assert.match(book, /class="availability-sub sentence-lines"><span data-t="availability-sub">[^<]+<\/span><span data-t="availability-confirm">/);
 });
