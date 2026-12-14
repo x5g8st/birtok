@@ -2108,7 +2108,7 @@ footer a:hover { color: var(--cream) !important; }
 .legal-section p{overflow-wrap:break-word;line-height:1.75}.legal-section h2{word-break:normal;overflow-wrap:normal;hyphens:none}
 @media(max-width:600px){.quiet-policy{padding:1rem}.compliance-links{justify-content:flex-start}}
 
-.gas-direct-open{margin:1rem 0 0;color:var(--cream);font-size:.87rem;line-height:1.6}.gas-direct-open a{color:var(--gold-lt);text-underline-offset:3px}
+.booking-checkin-notice{margin:1rem 0 0;color:var(--cream);font-size:.87rem;line-height:1.6}
 /* Legal navigation remains visible without horizontal scrolling. */
 footer .compliance-links{display:flex;flex-flow:row wrap;justify-content:center;align-items:center;gap:.15rem clamp(.8rem,1.5vw,1.45rem);max-width:100%;padding:.75rem 1.25rem 1.2rem}
 footer .compliance-links a,footer .compliance-links button.szasz-privacy-link{display:inline-flex;max-width:100%;min-height:var(--szasz-control-height);align-items:center;text-decoration:none;border-bottom:0;font:inherit;font-size:clamp(.78rem,1vw,.88rem);line-height:1.35;letter-spacing:0;white-space:normal;margin:0;padding:.35rem .15rem;color:var(--gold-lt)!important;background:transparent;border:0;box-shadow:none}
@@ -2895,7 +2895,7 @@ h3, .animal-philosophy h3, .exp-group h4, .parad-accordion summary { font-weight
         <div data-policy-lang="en" hidden><h3>Inquiry · peaceful stay</h3><p>Minimum 2 nights, check-in from 16:00, checkout by 11:00. An inquiry is not a reservation; personal confirmation is required. No noisy events or parties.</p></div>
         <div data-policy-lang="de" hidden><h3>Anfrage · ruhiger Aufenthalt</h3><p>Mindestens 2 Nächte, Check-in ab 16:00 Uhr, Check-out bis 11:00 Uhr. Eine Anfrage ist keine Buchung; persönliche Bestätigung ist erforderlich. Keine lauten Veranstaltungen oder Partys.</p></div>
       </aside>
-      <div id="booking-checkin-notice" class="gas-direct-open"><p class="sentence-lines" data-policy-lang="hu"><span>Érkezéskor minden vendéget nyilvántartásba kell vennünk.</span><span>A 14. életévüket betöltött vendégek hozzanak érvényes, személyazonosításra alkalmas okmányt.</span><span>A 14 év alattiaknál a törvényes képviselő nyilatkozata is elegendő.</span><span>Kérjük, ne küldjön okmányadatot vagy okmánymásolatot az űrlapon vagy e-mailben.</span></p><p class="sentence-lines" data-policy-lang="en" hidden><span>All guests must be registered at check-in.</span><span>Guests aged 14 or over must bring a valid identity document.</span><span>For children under 14, a declaration by their legal representative is sufficient.</span><span>Please do not send ID details or copies via this form or by email.</span></p><p class="sentence-lines" data-policy-lang="de" hidden><span>Beim Check-in müssen alle Gäste registriert werden.</span><span>Gäste ab 14 Jahren benötigen ein gültiges Ausweisdokument.</span><span>Bei Kindern unter 14 Jahren genügt die Erklärung der gesetzlichen Vertretung.</span><span>Bitte senden Sie keine Ausweisdaten oder Ausweiskopien über das Formular oder per E-Mail.</span></p></div>
+      <div id="booking-checkin-notice" class="booking-checkin-notice"><p class="sentence-lines" data-policy-lang="hu"><span>Érkezéskor minden vendéget nyilvántartásba kell vennünk.</span><span>A 14. életévüket betöltött vendégek hozzanak érvényes, személyazonosításra alkalmas okmányt.</span><span>A 14 év alattiaknál a törvényes képviselő nyilatkozata is elegendő.</span><span>Kérjük, ne küldjön okmányadatot vagy okmánymásolatot az űrlapon vagy e-mailben.</span></p><p class="sentence-lines" data-policy-lang="en" hidden><span>All guests must be registered at check-in.</span><span>Guests aged 14 or over must bring a valid identity document.</span><span>For children under 14, a declaration by their legal representative is sufficient.</span><span>Please do not send ID details or copies via this form or by email.</span></p><p class="sentence-lines" data-policy-lang="de" hidden><span>Beim Check-in müssen alle Gäste registriert werden.</span><span>Gäste ab 14 Jahren benötigen ein gültiges Ausweisdokument.</span><span>Bei Kindern unter 14 Jahren genügt die Erklärung der gesetzlichen Vertretung.</span><span>Bitte senden Sie keine Ausweisdaten oder Ausweiskopien über das Formular oder per E-Mail.</span></p></div>
       <div id="gas-booking-setup" class="gas-setup" role="status">
         <strong data-t="gas-setup-heading">Foglalási űrlap aktiválása: hamarosan</strong>
         <p data-t="gas-setup-text">Ha az űrlap nem jelenik meg, írjon közvetlenül e-mailt.</p>
@@ -2907,7 +2907,6 @@ h3, .animal-philosophy h3, .exp-group h4, .parad-accordion summary { font-weight
         <button id="gas-booking-open" type="button"><span data-gas-open-lang="hu">Érdeklődési űrlap megnyitása</span><span data-gas-open-lang="en" hidden>Open enquiry form</span><span data-gas-open-lang="de" hidden>Anfrageformular öffnen</span></button>
       </div>
       <iframe id="gas-booking-frame" title="Szász Családi Birtok – foglalási érdeklődés" loading="eager" style="width:100%;height:960px;border:0;display:none;overflow:hidden" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <p class="gas-direct-open" id="gas-direct-open" hidden><span data-gas-help-lang="hu">Ha a beágyazott űrlap nem jelenik meg megfelelően, nyissa meg külön lapon:</span><span data-gas-help-lang="en" hidden>If the embedded form does not display correctly, open it in a separate tab:</span><span data-gas-help-lang="de" hidden>Falls das eingebettete Formular nicht korrekt angezeigt wird, öffnen Sie es in einem neuen Tab:</span> <a id="gas-direct-link" href="#" target="_blank" rel="noopener noreferrer" data-t="gas-direct-link">Űrlap megnyitása</a></p>
       <div class="form-alt-contact">
         <span data-t="form-alt" class="form-alt-label">Vagy írjon közvetlenül:</span>
         <div class="form-alt-contacts">
@@ -3830,8 +3829,6 @@ window.SZASZ_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxwmfhAiq
    if(!active){frame.style.display='none';setup.hidden=true;return;}
    if(lang!==appliedLang){appliedLang=lang;frame.style.height='960px';frame.src=url+'?lang='+encodeURIComponent(lang);}
    frame.style.display='block';setup.hidden=true;
-   var help=document.getElementById('gas-direct-open'),link=document.getElementById('gas-direct-link');
-   if(help&&link){help.hidden=false;link.href=frame.src;link.textContent=({hu:'Űrlap megnyitása',en:'Open form',de:'Formular öffnen'})[lang]||'Űrlap megnyitása';document.querySelectorAll('[data-gas-help-lang]').forEach(function(el){el.hidden=el.getAttribute('data-gas-help-lang')!==lang;});}
  }
  update();new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();

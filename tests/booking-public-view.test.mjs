@@ -42,3 +42,10 @@ test('the calendar legend follows the iframe and explains the existing cross mar
   }
   assert.match(book, /class="availability-sub sentence-lines"><span data-t="availability-sub">[^<]+<\/span><span data-t="availability-confirm">/);
 });
+
+test('the enquiry stays on the page without a new-tab fallback', () => {
+  assert.match(book, /id="gas-booking-open"/);
+  assert.match(book, /<iframe id="gas-booking-frame"/);
+  assert.match(book, /href="mailto:hello@szaszbirtok.hu"/);
+  assert.doesNotMatch(html, /gas-direct-(?:open|link)|data-gas-help-lang/);
+});
