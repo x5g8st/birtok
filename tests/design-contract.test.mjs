@@ -23,14 +23,14 @@ test('Translated concept pages use one layout and flag only their own language',
     assert.deepEqual(selected, [`<a href="${page}" class="active" aria-current="page">`]);
   }
 });
-test('Booking and consent controls remain present without preloaded forms', () => {
+test('Booking and consent controls remain present with an inline form', () => {
   const html = read('index.html');
   assert.match(html, /aria-controls="mobile-menu"/);
   assert.match(html, /footer \.compliance-links\{display:flex;flex-flow:row wrap/);
-  assert.match(html, /id="gas-booking-open"/);
+  assert.doesNotMatch(html, /id="gas-booking-open"/);
   const iframe = html.match(/<iframe id="gas-booking-frame"[^>]+>/)?.[0];
   assert.ok(iframe);
-  assert.doesNotMatch(iframe, /\ssrc=/);
+  assert.match(iframe, /\ssrc="https:\/\/script\.google\.com\//);
 });
 
 test('navigation and corresponding titles and descriptions use shared type roles', () => {

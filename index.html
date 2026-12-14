@@ -2097,9 +2097,9 @@ footer a:hover { color: var(--cream) !important; }
 @media(max-width:600px){.floating-booking-fab{left:1rem;right:1rem;bottom:calc(.9rem + env(safe-area-inset-bottom,0px));padding:12px 14px;font-size:.62rem;letter-spacing:.12em}}
 
 
-/* Google Apps Script booking iframe: fluid width and height controlled by child ResizeObserver. */
+/* Fluid form with room for the hosted fields on narrow screens. */
 #inquiry-section { min-width:0; }
-#gas-booking-frame { display:block; width:100%; max-width:100%; min-width:0; border:0; overflow:hidden; background:var(--forest-dk); border-radius:var(--r); vertical-align:top; }
+#gas-booking-frame { display:block; width:100%; max-width:100%; min-width:0; border:0; height:820px; background:var(--forest-dk); border-radius:var(--r); vertical-align:top; }
 @media(max-width:767px){ #inquiry-section {padding:1.1rem .8rem;} }
 </style>
 <style>
@@ -2140,7 +2140,7 @@ h3, .animal-philosophy h3, .exp-group h4, .parad-accordion summary { font-weight
 .zaro-lines {font-size:clamp(1.25rem,2.6vw,2.12rem);font-weight:300;line-height:1.64;}
 .section-label,.hero-eyebrow {font-size:var(--szasz-eyebrow-size);letter-spacing:.23em;font-weight:400;}
 .btn-primary,.btn-outline,.floating-booking-fab,.external-embed-button,
-#gas-booking-open,button,.form-group input,.form-group textarea {font-family:var(--apple-ui);font-weight:400;letter-spacing:.09em;}
+button,.form-group input,.form-group textarea {font-family:var(--apple-ui);font-weight:400;letter-spacing:.09em;}
 .btn-primary,.btn-outline {font-size:var(--szasz-control-size);min-height:var(--szasz-control-height);padding:12px 26px;white-space:normal;text-align:center;}
 .external-embed-button {font-size:.83rem;font-weight:400;letter-spacing:.06em;}
 .footer-col ul li a, .footer-contact p {font-size:.88rem;font-weight:300;}
@@ -2871,6 +2871,7 @@ h3, .animal-philosophy h3, .exp-group h4, .parad-accordion summary { font-weight
       <p class="booking-exclusive-note" data-t="p-booking-exclusive">Minden foglalás az egész birtokra szól: a vendégek a szálláshelyet kizárólagosan használják, más idegen vendég nincs jelen.</p>
     </div>
 
+    <div class="booking-layout">
     <div class="availability-card" id="availability" aria-labelledby="availability-title">
       <div class="availability-head"><div><h3 class="availability-title" id="availability-title" data-t="availability-title">Foglaltsági naptár</h3>
       <p class="availability-sub sentence-lines"><span data-t="availability-sub">A naptár csak tájékoztat.</span><span data-t="availability-confirm">Az elérhetőséget az üzemeltető erősíti meg.</span></p></div></div>
@@ -2887,24 +2888,19 @@ h3, .animal-philosophy h3, .exp-group h4, .parad-accordion summary { font-weight
         <p data-t="calendar-privacy-note">A kívánt dátumot az érdeklődési űrlapon adhatja meg.</p>
       </div>
     </div>
-    <div class="form-wrap fade-in" id="inquiry-section">
+    <div class="form-wrap" id="inquiry-section">
       <aside id="quiet-booking-policy" class="quiet-policy">
         <div data-policy-lang="hu"><h3>Érdeklődés · csendes pihenés</h3><p>Minimum 2 éjszaka, érkezés 16:00-tól, távozás 11:00-ig. A kérés nem foglalás; személyes visszaigazolás szükséges. Zajos rendezvény és buli nem engedélyezett.</p></div>
         <div data-policy-lang="en" hidden><h3>Inquiry · peaceful stay</h3><p>Minimum 2 nights, check-in from 16:00, checkout by 11:00. An inquiry is not a reservation; personal confirmation is required. No noisy events or parties.</p></div>
         <div data-policy-lang="de" hidden><h3>Anfrage · ruhiger Aufenthalt</h3><p>Mindestens 2 Nächte, Check-in ab 16:00 Uhr, Check-out bis 11:00 Uhr. Eine Anfrage ist keine Buchung; persönliche Bestätigung ist erforderlich. Keine lauten Veranstaltungen oder Partys.</p></div>
       </aside>
       <div id="booking-checkin-notice" class="booking-checkin-notice"><p class="sentence-lines" data-policy-lang="hu"><span>Érkezéskor minden vendéget nyilvántartásba kell vennünk.</span><span>A 14. életévüket betöltött vendégek hozzanak érvényes, személyazonosításra alkalmas okmányt.</span><span>A 14 év alattiaknál a törvényes képviselő nyilatkozata is elegendő.</span><span>Kérjük, ne küldjön okmányadatot vagy okmánymásolatot az űrlapon vagy e-mailben.</span></p><p class="sentence-lines" data-policy-lang="en" hidden><span>All guests must be registered at check-in.</span><span>Guests aged 14 or over must bring a valid identity document.</span><span>For children under 14, a declaration by their legal representative is sufficient.</span><span>Please do not send ID details or copies via this form or by email.</span></p><p class="sentence-lines" data-policy-lang="de" hidden><span>Beim Check-in müssen alle Gäste registriert werden.</span><span>Gäste ab 14 Jahren benötigen ein gültiges Ausweisdokument.</span><span>Bei Kindern unter 14 Jahren genügt die Erklärung der gesetzlichen Vertretung.</span><span>Bitte senden Sie keine Ausweisdaten oder Ausweiskopien über das Formular oder per E-Mail.</span></p></div>
-      <div id="gas-booking-setup" class="gas-setup" role="status">
-        <strong data-t="gas-setup-heading">Foglalási űrlap aktiválása: hamarosan</strong>
-        <p data-t="gas-setup-text">Ha az űrlap nem jelenik meg, írjon közvetlenül e-mailt.</p>
+      <div class="booking-form-intro">
+        <p class="sentence-lines" data-policy-lang="hu"><span>Az űrlapon megadhatja a kívánt időpontot és az elérhetőségét.</span><span>Az elküldés még nem jelent foglalást.</span> <a class="booking-trust-link" href="#adatkezeles" onclick="openLegal('adatkezeles');return false;">Adatkezelés és Trust Center</a></p>
+        <p class="sentence-lines" data-policy-lang="en" hidden><span>Use the form to tell us your preferred dates and how to contact you.</span><span>Sending an enquiry does not make a reservation.</span> <a class="booking-trust-link" href="#adatkezeles" onclick="openLegal('adatkezeles');return false;">Privacy and Trust Center</a></p>
+        <p class="sentence-lines" data-policy-lang="de" hidden><span>Im Formular können Sie Ihren Wunschtermin und Ihre Kontaktdaten angeben.</span><span>Eine Anfrage ist noch keine Buchung.</span> <a class="booking-trust-link" href="#adatkezeles" onclick="openLegal('adatkezeles');return false;">Datenschutz und Trust Center</a></p>
       </div>
-      <div id="gas-booking-gate" class="external-embed-gate gas-consent-gate" role="group" aria-label="Foglalási űrlap betöltése">
-        <p class="sentence-lines" data-gas-consent-lang="hu"><span>Az űrlapon megadhatja a kívánt időpontot és az elérhetőségét.</span><span>Az elküldés még nem jelent foglalást.</span> <a class="booking-trust-link" href="#adatkezeles" onclick="openLegal('adatkezeles');return false;">Adatkezelés és Trust Center</a></p>
-        <p class="sentence-lines" data-gas-consent-lang="en" hidden><span>Use the form to tell us your preferred dates and how to contact you.</span><span>Sending an enquiry does not make a reservation.</span> <a class="booking-trust-link" href="#adatkezeles" onclick="openLegal('adatkezeles');return false;">Privacy and Trust Center</a></p>
-        <p class="sentence-lines" data-gas-consent-lang="de" hidden><span>Im Formular können Sie Ihren Wunschtermin und Ihre Kontaktdaten angeben.</span><span>Eine Anfrage ist noch keine Buchung.</span> <a class="booking-trust-link" href="#adatkezeles" onclick="openLegal('adatkezeles');return false;">Datenschutz und Trust Center</a></p>
-        <button id="gas-booking-open" type="button"><span data-gas-open-lang="hu">Érdeklődési űrlap megnyitása</span><span data-gas-open-lang="en" hidden>Open enquiry form</span><span data-gas-open-lang="de" hidden>Anfrageformular öffnen</span></button>
-      </div>
-      <iframe id="gas-booking-frame" title="Szász Családi Birtok – foglalási érdeklődés" loading="eager" style="width:100%;height:960px;border:0;display:none;overflow:hidden" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <iframe id="gas-booking-frame" src="https://script.google.com/macros/s/AKfycbxwmfhAiq2D1lzvGzjpLF95pXUFhthSMXqGRvVl93YVHXFycd8cOxn8j0mKcNUQAXUI/exec?lang=hu" title="Szász Családi Birtok – foglalási érdeklődés" loading="lazy" referrerpolicy="no-referrer"></iframe>
       <div class="form-alt-contact">
         <span data-t="form-alt" class="form-alt-label">Vagy írjon közvetlenül:</span>
         <div class="form-alt-contacts">
@@ -2913,6 +2909,7 @@ h3, .animal-philosophy h3, .exp-group h4, .parad-accordion summary { font-weight
           <a href="tel:+36202805453" style="white-space:nowrap;">+36 20 280 54 53</a>
         </div>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -2966,7 +2963,6 @@ h3, .animal-philosophy h3, .exp-group h4, .parad-accordion summary { font-weight
           <img class="estate-location-map__art" src="szaszbirtok-helyszin-terkep.svg" width="720" height="600" alt="" decoding="async">
           <figcaption class="estate-location-map__caption" id="estate-map-caption">
             <span data-t="map-location-note">A jelölő a Szász Családi Birtokot mutatja Parádon, az Ilona-völgyben.</span>
-            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=47.9143605,20.0584472" target="_blank" rel="noopener noreferrer" data-t="map-directions-link">Útvonaltervezés a Google Térképen</a>
             <a class="estate-location-map__credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
           </figcaption>
         </figure>
@@ -3133,7 +3129,7 @@ document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); })
 (function() {
   var T = {
     hu: {
-      'gas-setup-heading':'Foglalási űrlap aktiválása: hamarosan','gas-setup-text':'Ha az űrlap nem jelenik meg, írjon közvetlenül e-mailt.','availability-key':'Jelmagyarázat','availability-booked':'Foglalt','availability-open':'Szabadnak jelzett nap','availability-past':'Elmúlt nap','availability-confirm':'Az elérhetőséget az üzemeltető erősíti meg.','calendar-privacy-note':'A kívánt dátumot az érdeklődési űrlapon adhatja meg.',
+      'availability-key':'Jelmagyarázat','availability-booked':'Foglalt','availability-open':'Szabadnak jelzett nap','availability-past':'Elmúlt nap','availability-confirm':'Az elérhetőséget az üzemeltető erősíti meg.','calendar-privacy-note':'A kívánt dátumot az érdeklődési űrlapon adhatja meg.',
       'nav-birtok':'A birtok','nav-allatok':'Állatok','nav-szallas':'Szállás',
       'nav-elmenyek':'Élmények','nav-pajta':'Pajta','nav-fennt':'Fenntarthatóság','nav-rolunk':'Rólunk','nav-kapcsolat':'Kapcsolat','nav-foglalas':'Foglalás','label-parad':'Parád','h2-parad':'A Mátra arisztokrata gyógyhelye<br><em>családoknak, történetekkel</em>',
       'label-birtok':'A birtok','h2-birtok':'Egy völgy,<br><em>ami megállít</em>',
@@ -3202,7 +3198,7 @@ document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); })
       'zaro-l1':'Ahol lelassulsz.','zaro-l2':'Ahol kapcsolódsz.','zaro-l3':'Ahol feltöltődsz.',
       'zaro-strong':'És ahova vissza akarsz térni.','btn-zaro':'Érdeklődés küldése',
       'map-eyebrow':'Kapcsolat és megközelítés','map-title':'Szász Családi Birtok',
-      'map-address':'Ilona-völgy<br>Parád, 3240<br>Heves megye, Magyarország','map-hint':'Térkép megnyitása','map-location-note':'A jelölő a Szász Családi Birtokot mutatja Parádon, az Ilona-völgyben.','map-directions-link':'Útvonaltervezés a Google Térképen',
+      'map-address':'Ilona-völgy<br>Parád, 3240<br>Heves megye, Magyarország','map-hint':'Térkép megnyitása','map-location-note':'A jelölő a Szász Családi Birtokot mutatja Parádon, az Ilona-völgyben.',
       'footer-email-label':'Hivatalos email:',
       'footer-phone-label':'Telefon:',
       'footer-operator-label':'Üzemeltető:',
@@ -3222,7 +3218,7 @@ document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); })
       'logo-name':'Szász Családi Birtok','nav-fooldal':'Főoldal','footer-copy-short':'Szász Családi Birtok · Parád','footer-brand':'Szász Családi Birtok','back-main':'Vissza a főoldalra','concept-open':'Foglalás','floating-booking':'Foglalás','nav-koncepcio':'Koncepció',
     },
     en: {
-      'gas-setup-heading':'Inquiry form activation: coming soon','gas-setup-text':'If the form does not load, please email us directly.','availability-key':'Calendar key','availability-booked':'Booked','availability-open':'Shown as available','availability-past':'Past date','availability-confirm':'The host confirms availability.','calendar-privacy-note':'Enter your preferred dates in the enquiry form.',
+      'availability-key':'Calendar key','availability-booked':'Booked','availability-open':'Shown as available','availability-past':'Past date','availability-confirm':'The host confirms availability.','calendar-privacy-note':'Enter your preferred dates in the enquiry form.',
       'nav-birtok':'The Estate','nav-allatok':'Animals','nav-szallas':'Stay',
       'nav-elmenyek':'Experiences','nav-pajta':'The Barn','nav-fennt':'Sustainability','nav-rolunk':'About','nav-kapcsolat':'Contact','nav-foglalas':'Book','label-parad':'Parád','h2-parad':'The aristocratic spa valley of the Mátra<br><em>for families, with stories</em>',
       'label-birtok':'The Estate','h2-birtok':'A valley<br><em>that stops time</em>',
@@ -3291,7 +3287,7 @@ document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); })
       'zaro-l1':'Where you slow down.','zaro-l2':'Where you connect.','zaro-l3':'Where you recharge.',
       'zaro-strong':'And where you want to return.','btn-zaro':'Send an inquiry',
       'map-eyebrow':'Contact and directions','map-title':'Szász Family Estate',
-      'map-address':'Ilona Valley<br>Parád, 3240<br>Heves County, Hungary','map-hint':'Open map','map-location-note':'The pin marks the Szász Family Estate in Ilona Valley, Parád.','map-directions-link':'Get directions in Google Maps',
+      'map-address':'Ilona Valley<br>Parád, 3240<br>Heves County, Hungary','map-hint':'Open map','map-location-note':'The pin marks the Szász Family Estate in Ilona Valley, Parád.',
       'footer-email-label':'Official email:',
       'footer-phone-label':'Phone:',
       'footer-operator-label':'Operator:',
@@ -3311,7 +3307,7 @@ document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); })
       'logo-name':'Szász Family Estate','nav-fooldal':'Home','footer-copy-short':'Szász Family Estate · Parád','footer-brand':'Szász Family Estate','back-main':'Back to main page','concept-open':'Booking','floating-booking':'Booking','nav-koncepcio':'Concept',
     },
     de: {
-      'gas-setup-heading':'Anfrageformular: demnächst verfügbar','gas-setup-text':'Falls das Formular nicht angezeigt wird, schreiben Sie uns bitte direkt per E-Mail.','availability-key':'Legende','availability-booked':'Belegt','availability-open':'Als frei angezeigt','availability-past':'Vergangener Tag','availability-confirm':'Der Betreiber bestätigt die Verfügbarkeit.','calendar-privacy-note':'Ihre Wunschdaten tragen Sie im Anfrageformular ein.',
+      'availability-key':'Legende','availability-booked':'Belegt','availability-open':'Als frei angezeigt','availability-past':'Vergangener Tag','availability-confirm':'Der Betreiber bestätigt die Verfügbarkeit.','calendar-privacy-note':'Ihre Wunschdaten tragen Sie im Anfrageformular ein.',
       'nav-birtok':'Das Anwesen','nav-allatok':'Tiere','nav-szallas':'Aufenthalt',
       'nav-elmenyek':'Erlebnisse','nav-pajta':'Scheune','nav-fennt':'Nachhaltigkeit','nav-rolunk':'Über uns','nav-kapcsolat':'Kontakt','nav-foglalas':'Anfrage','label-parad':'Parád','h2-parad':'Der aristokratische Kurort der Mátra<br><em>für Familien, mit Geschichten</em>',
       'label-birtok':'Das Anwesen','h2-birtok':'Ein Tal,<br><em>das die Zeit anhält</em>',
@@ -3375,7 +3371,7 @@ document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); })
       'p-fontos-2':'Allgemeine Geschäftsbedingungen, Datenschutzerklärung und Cookie-Hinweise werden Teil des Buchungsprozesses sein. Rechnungsstellung über Billingo.',
       'zaro-eyebrow':'Szász Familienanwesen · Parád · Mátra','zaro-title':'Kein Ort.<br><em>Ein Zustand.</em>',
       'zaro-l1':'Wo man langsamer wird.','zaro-l2':'Wo man sich verbindet.','zaro-l3':'Wo man auftankt.','zaro-strong':'Und wohin man zurückkehren möchte.','btn-zaro':'Anfrage senden',
-      'map-eyebrow':'Kontakt und Anfahrt','map-title':'Szász Familienanwesen','map-address':'Ilona-Tal<br>Parád, 3240<br>Komitat Heves, Ungarn','map-hint':'Karte öffnen','map-location-note':'Die Markierung zeigt das Szász Familienanwesen im Ilona-Tal bei Parád.','map-directions-link':'Route in Google Maps planen',
+      'map-eyebrow':'Kontakt und Anfahrt','map-title':'Szász Familienanwesen','map-address':'Ilona-Tal<br>Parád, 3240<br>Komitat Heves, Ungarn','map-hint':'Karte öffnen','map-location-note':'Die Markierung zeigt das Szász Familienanwesen im Ilona-Tal bei Parád.',
       'footer-email-label':'Offizielle E-Mail:',
       'footer-phone-label':'Telefon:',
       'footer-operator-label':'Betreiber:',
@@ -3528,9 +3524,9 @@ document.querySelectorAll('.fade-in').forEach(function(el) { obs.observe(el); })
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       <span data-t="back-main">Vissza a főoldalra</span>
     </button>
-<div class="legal-lang-block lang-active" data-lang="hu"><h2 class="legal-title">Cookie- és helyi tárolási tájékoztató</h2><span class="legal-subtitle">Szász Családi Birtok · Parád · 2026-12-13</span><div class="legal-divider"></div><h2>1. Szükséges tárolás</h2><p>A nyelvi beállítás scb_lang kulccsal a böngésző helyi tárhelyén tárolódhat. A tárolás célja a kiválasztott nyelv megjegyzése. A böngészőben törölhető.</p><h2>2. Más szolgáltatások</h2><p>A foglaltsági nézet az oldal részeként a Google szolgáltatásából töltődik be, az analitikai beállítástól függetlenül. Az érdeklődési űrlap megnyitásakor szintén ehhez a szolgáltatáshoz kapcsolódik a böngésző; a Google technikai adatokat, például IP-címet kezelhet. A beépített sematikus térkép nem hív meg külső térképszolgáltatót. Külső térkép csak az útvonaltervező link megnyitásakor nyílik meg. A GTM-PJ3NCTBN külön analitikai hozzájárulás után töltődik be.</p><h2>3. Választási lehetőség</h2><p>Az analitikai mérés alapértelmezetten tiltott, külön elfogadás után indul. A lábléc „Süti beállítások” gombjával a választás megváltoztatható. Korábbi adatküldés a visszavonással nem törölhető automatikusan; a folyamatban lévő mérés új oldalletöltéssel is leállítható.</p><h2>4. Kapcsolat</h2><p>hello@szaszbirtok.hu. Tájékoztató frissítve: 2026. december 13.</p></div>
-<div class="legal-lang-block" data-lang="en"><h2 class="legal-title">Cookie and Local Storage Notice</h2><span class="legal-subtitle">Szász Családi Birtok · Parád · 2026-12-13</span><div class="legal-divider"></div><h2>1. Necessary storage</h2><p>The site may store your language preference under scb_lang in local browser storage. This may be cleared in your browser.</p><h2>2. Third parties</h2><p>The availability view is served through Google as part of the site, regardless of your analytics choice. Opening the enquiry form also connects your browser to that service; Google may process technical data such as your IP address. The built-in schematic map does not contact a third-party map provider. External maps open only when you follow a directions link. GTM-PJ3NCTBN loads only after a separate analytics opt-in.</p><h2>3. Choices</h2><p>Analytics is off by default and enabled only with consent. Change your selection using Cookie settings in the footer. Revoking consent stops future analytics loading after a page reload; previously sent data is not automatically erased.</p><h2>4. Contact</h2><p>hello@szaszbirtok.hu. Notice updated: 13 December 2026.</p></div>
-<div class="legal-lang-block" data-lang="de"><h2 class="legal-title">Cookie- und lokale Speicherhinweise</h2><span class="legal-subtitle">Szász Családi Birtok · Parád · 2026-12-13</span><div class="legal-divider"></div><h2>1. Erforderliche Speicherung</h2><p>Die Sprachpräferenz kann unter scb_lang im lokalen Browserspeicher hinterlegt und im Browser gelöscht werden.</p><h2>2. Drittanbieter</h2><p>Die Belegungsansicht wird als Teil der Website über Google geladen, unabhängig von Ihrer Analyseauswahl. Auch beim Öffnen des Anfrageformulars verbindet sich der Browser mit diesem Dienst; Google kann technische Daten wie Ihre IP-Adresse verarbeiten. Die eingebundene schematische Karte kontaktiert keinen externen Kartendienst. Ein externer Kartendienst wird erst geöffnet, wenn Sie einen Link zur Routenplanung anklicken. GTM-PJ3NCTBN wird nur nach gesonderter Einwilligung in die Analyse geladen.</p><h2>3. Einwilligung</h2><p>Analyse ist standardmäßig deaktiviert und wird erst nach Einwilligung aktiviert. Über Cookie-Einstellungen im Footer lässt sich die Wahl ändern. Ein Widerruf stoppt die weitere Messung nach einem Neuladen der Seite; bereits gesendete Daten werden nicht automatisch gelöscht.</p><h2>4. Kontakt</h2><p>hello@szaszbirtok.hu. Hinweise aktualisiert: 13. Dezember 2026.</p></div>
+<div class="legal-lang-block lang-active" data-lang="hu"><h2 class="legal-title">Cookie- és helyi tárolási tájékoztató</h2><span class="legal-subtitle">Szász Családi Birtok · Parád · 2026-12-13</span><div class="legal-divider"></div><h2>1. Szükséges tárolás</h2><p>A nyelvi beállítás scb_lang kulccsal a böngésző helyi tárhelyén tárolódhat. A tárolás célja a kiválasztott nyelv megjegyzése. A böngészőben törölhető.</p><h2>2. Más szolgáltatások</h2><p>A foglaltsági nézet az oldal részeként a Google szolgáltatásából töltődik be, az analitikai beállítástól függetlenül. Az érdeklődési űrlap megnyitásakor szintén ehhez a szolgáltatáshoz kapcsolódik a böngésző; a Google technikai adatokat, például IP-címet kezelhet. A beépített helyszíntérkép nem hív meg külső térképszolgáltatót. Külső térkép csak az útvonaltervező link megnyitásakor nyílik meg. A GTM-PJ3NCTBN külön analitikai hozzájárulás után töltődik be.</p><h2>3. Választási lehetőség</h2><p>Az analitikai mérés alapértelmezetten tiltott, külön elfogadás után indul. A lábléc „Süti beállítások” gombjával a választás megváltoztatható. Korábbi adatküldés a visszavonással nem törölhető automatikusan; a folyamatban lévő mérés új oldalletöltéssel is leállítható.</p><h2>4. Kapcsolat</h2><p>hello@szaszbirtok.hu. Tájékoztató frissítve: 2026. december 13.</p></div>
+<div class="legal-lang-block" data-lang="en"><h2 class="legal-title">Cookie and Local Storage Notice</h2><span class="legal-subtitle">Szász Családi Birtok · Parád · 2026-12-13</span><div class="legal-divider"></div><h2>1. Necessary storage</h2><p>The site may store your language preference under scb_lang in local browser storage. This may be cleared in your browser.</p><h2>2. Third parties</h2><p>The availability view is served through Google as part of the site, regardless of your analytics choice. Opening the enquiry form also connects your browser to that service; Google may process technical data such as your IP address. The built-in location map does not contact a third-party map provider. External maps open only when you follow a directions link. GTM-PJ3NCTBN loads only after a separate analytics opt-in.</p><h2>3. Choices</h2><p>Analytics is off by default and enabled only with consent. Change your selection using Cookie settings in the footer. Revoking consent stops future analytics loading after a page reload; previously sent data is not automatically erased.</p><h2>4. Contact</h2><p>hello@szaszbirtok.hu. Notice updated: 13 December 2026.</p></div>
+<div class="legal-lang-block" data-lang="de"><h2 class="legal-title">Cookie- und lokale Speicherhinweise</h2><span class="legal-subtitle">Szász Családi Birtok · Parád · 2026-12-13</span><div class="legal-divider"></div><h2>1. Erforderliche Speicherung</h2><p>Die Sprachpräferenz kann unter scb_lang im lokalen Browserspeicher hinterlegt und im Browser gelöscht werden.</p><h2>2. Drittanbieter</h2><p>Die Belegungsansicht wird als Teil der Website über Google geladen, unabhängig von Ihrer Analyseauswahl. Auch beim Öffnen des Anfrageformulars verbindet sich der Browser mit diesem Dienst; Google kann technische Daten wie Ihre IP-Adresse verarbeiten. Die eingebundene Lagekarte kontaktiert keinen externen Kartendienst. Ein externer Kartendienst wird erst geöffnet, wenn Sie einen Link zur Routenplanung anklicken. GTM-PJ3NCTBN wird nur nach gesonderter Einwilligung in die Analyse geladen.</p><h2>3. Einwilligung</h2><p>Analyse ist standardmäßig deaktiviert und wird erst nach Einwilligung aktiviert. Über Cookie-Einstellungen im Footer lässt sich die Wahl ändern. Ein Widerruf stoppt die weitere Messung nach einem Neuladen der Seite; bereits gesendete Daten werden nicht automatisch gelöscht.</p><h2>4. Kontakt</h2><p>hello@szaszbirtok.hu. Hinweise aktualisiert: 13. Dezember 2026.</p></div>
 </div>
 </section>
 
@@ -3780,36 +3776,43 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <script>
 (function(){function syncQuiet(){var lang=(document.documentElement.lang||'hu').slice(0,2);document.querySelectorAll('[data-policy-lang]').forEach(function(el){el.hidden=el.dataset.policyLang!==lang});}syncQuiet();new MutationObserver(syncQuiet).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
-</script><script>
-// Set to actual deployed /exec URL ONLY AFTER tested deployment. Never use a made-up URL.
-window.SZASZ_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxwmfhAiq2D1lzvGzjpLF95pXUFhthSMXqGRvVl93YVHXFycd8cOxn8j0mKcNUQAXUI/exec';
-(function(){
- var url=window.SZASZ_GAS_WEBAPP_URL;
- var frame=document.getElementById('gas-booking-frame'),setup=document.getElementById('gas-booking-setup');
- var appliedLang=''; var active=false; var gate=document.getElementById('gas-booking-gate'); var activate=document.getElementById('gas-booking-open'); if(activate)activate.addEventListener('click',function(){active=true;if(gate)gate.hidden=true;update();});
- // Height updates contain no personal data and are accepted only from the Google Apps Script iframe origin.
- window.addEventListener('message',function(event){
-   if(!frame || !event.data || event.data.type!=='SZASZ_BOOKING_HEIGHT')return;
-   try{var host=new URL(event.origin).hostname; if(!(host==='script.google.com'||host.endsWith('.googleusercontent.com')))return;}catch(_){return;}
-   var h=Number(event.data.height);
-   if(Number.isFinite(h)&&h>=320&&h<=3200) frame.style.height=Math.ceil(h+12)+'px';
- });
- function update(){
-   if(!frame||!url||!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url))return;
-   var lang=(document.documentElement.lang||'hu').slice(0,2);
-   document.querySelectorAll('[data-gas-consent-lang],[data-gas-open-lang]').forEach(function(el){el.hidden=el.getAttribute('data-gas-consent-lang')!==lang&&el.getAttribute('data-gas-open-lang')!==lang;});
-   if(!active){frame.style.display='none';setup.hidden=true;return;}
-   if(lang!==appliedLang){appliedLang=lang;frame.style.height='960px';frame.src=url+'?lang='+encodeURIComponent(lang);}
-   frame.style.display='block';setup.hidden=true;
- }
- update();new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+</script>
+<script id="szasz-booking-locale">
+(function () {
+  'use strict';
+  const frame = document.getElementById('gas-booking-frame');
+  if (!frame) return;
+  const base = new URL(frame.src);
+  const titles = {hu:'Szász Családi Birtok – foglalási érdeklődés',en:'Szász Family Estate – booking enquiry',de:'Szász Familienanwesen – Buchungsanfrage'};
+  function update() {
+    const current = (document.documentElement.lang || 'hu').slice(0,2);
+    const lang = Object.prototype.hasOwnProperty.call(titles, current) ? current : 'hu';
+    base.searchParams.set('lang', lang);
+    const next = base.toString();
+    if (frame.src !== next) { frame.style.removeProperty('height'); frame.src = next; }
+    frame.title = titles[lang];
+  }
+  window.addEventListener('message', function (event) {
+    if (!event.data || event.data.type !== 'SZASZ_BOOKING_HEIGHT' || event.source !== frame.contentWindow) return;
+    if (event.origin !== base.origin) return;
+    const h = Number(event.data.height);
+    if (Number.isFinite(h) && h >= 320 && h <= 3200) frame.style.height = Math.ceil(h+12)+'px';
+  });
+  update();
+  new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
-</script><style id="szasz-external-content-style">
-#gas-booking-gate {background:var(--forest-mid);min-height:190px; padding:clamp(20px,4vw,45px);color:#fff; border:1px solid rgba(201,168,76,.28);border-radius:6px; margin:0 0 12px;}
-#gas-booking-gate[hidden] {display:none!important;}
-#gas-booking-gate p {font:300 var(--szasz-copy-size)/var(--szasz-copy-leading) var(--apple-ui); color:var(--cream)!important;max-width:650px;}
-#gas-booking-open {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; min-height:44px;padding:12px 20px; background:var(--gold);color:var(--forest-dk);border:0;border-radius:4px;cursor:pointer;}
-
+</script>
+<style id="szasz-external-content-style">
+.booking-layout {display:grid;min-width:0;gap:1.35rem;margin-top:2rem;}
+.booking-layout > .availability-card,.booking-layout > .form-wrap {width:100%;margin:0 auto;min-width:0;}
+.booking-layout > .form-wrap {max-width:52rem;container-type:inline-size;padding:clamp(.85rem,2vw,1.65rem);}
+.booking-form-intro {margin:1rem 0;}
+.booking-form-intro p {margin:0;text-align:left;}
+@container (max-width:620px) {#gas-booking-frame {height:1180px;}}
+@container (max-width:380px) {#gas-booking-frame {height:1330px;}}
+@media (min-width:1024px) {
+  .booking-layout {grid-template-columns:minmax(0, 5fr) minmax(0, 7fr);align-items:start;gap:clamp(1rem,2vw,2rem);}
+}
 .availability-frame-wrap {width:100%; min-width:0; border:1px solid rgba(201,168,76,.28); border-radius:var(--r); overflow:hidden; background:var(--forest-mid);}
 /* Allow six calendar rows; add room only where headings and notes wrap. */
 #szasz-availability-frame {display:block;width:100%;height:496px;border:0;}

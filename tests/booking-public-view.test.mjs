@@ -23,7 +23,7 @@ test('check-in is explained in all languages and booking doesn’t collect ID', 
     assert.equal((block.match(/<span>/g)||[]).length,4);
   }
   assert.doesNotMatch(book, /Google Apps Script|<input[^>]+name="(?:passport|identity|document)/i);
-  for(const lang of ['hu','en','de']) assert.match(book,new RegExp('data-gas-consent-lang="'+lang+'"[^>]*>[\\s\\S]*?<a[^>]+href="#adatkezeles"'));
+  for(const lang of ['hu','en','de']) assert.match(book,new RegExp('data-policy-lang="'+lang+'"[^>]*>[\\s\\S]*?<a[^>]+href="#adatkezeles"'));
   const trust=html.split('<section id="adatkezeles"')[1].split('</section>')[0];
   assert.equal((trust.match(/<h2>3\. Trust Center · /g)||[]).length,3);
   assert.equal((trust.match(/Google Apps Script/g)||[]).length,3);
@@ -44,8 +44,8 @@ test('the calendar legend follows the iframe and explains the existing cross mar
 });
 
 test('the enquiry stays on the page without a new-tab fallback', () => {
-  assert.match(book, /id="gas-booking-open"/);
-  assert.match(book, /<iframe id="gas-booking-frame"/);
+  assert.doesNotMatch(book, /gas-booking-gate|gas-booking-open/);
+  assert.match(book, /<iframe id="gas-booking-frame" src="https:\/\/script\.google\.com\/macros\/s\/[^"]+\/exec\?lang=hu"/);
   assert.match(book, /href="mailto:hello@szaszbirtok.hu"/);
   assert.doesNotMatch(html, /gas-direct-(?:open|link)|data-gas-help-lang/);
 });
@@ -62,6 +62,14 @@ test('the estate map is a first-party road map with visible source and direction
   const section = html.slice(html.indexOf('<section id="kapcsolat"'), html.indexOf('<footer class="estate-footer"'));
   assert.match(section, /src="szaszbirtok-helyszin-terkep\.svg" width="720" height="600"/);
   assert.match(section, /https:\/\/www\.openstreetmap\.org\/copyright/);
-  assert.match(section, /destination=47\.9143605,20\.0584472/);
+  assert.equal((section.match(/class="helyszin-btn"/g)||[]).length,3);
+  assert.equal((section.match(/destination=47\.9143605,20\.0584472/g)||[]).length,1);
+  assert.doesNotMatch(section, /map-directions-link/);
   assert.doesNotMatch(section, /<iframe|Sematikus|map-schematic-note/);
+});
+
+test('booking and calendar are adjacent on desktop and stacked on narrow screens', () => {
+  assert.match(book, /class="booking-layout">[\s\S]*class="availability-card"[\s\S]*id="inquiry-section"/);
+  assert.match(html, /@media \(min-width:1024px\) \{\s*\.booking-layout \{grid-template-columns:minmax\(0, 5fr\) minmax\(0, 7fr\)/);
+  assert.match(html, /\.booking-layout \{display:grid;min-width:0;/);
 });
