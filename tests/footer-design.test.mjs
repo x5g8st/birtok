@@ -6,7 +6,7 @@ const read = f => readFileSync(new URL('../'+f,import.meta.url),'utf8');
 test('each localized estate page has the same decorative footer and keeps cookie settings',()=>{
   for(const name of ['index.html','koncepcio.html','concept.html','konzept.html']){
     const s=read(name), f=s.split('<footer class="estate-footer">')[1].split('</footer>')[0];
-    assert.match(s,/href="footer-design\.css\?v=1"/,name);
+    assert.match(s,/href="footer-design\.css\?v=2"/,name);
     assert.match(f,/id="szasz-cookie-settings"/,name);
     assert.match(f,/logo_full_white\.svg/,name);
     if(name==='index.html') for(const id of ['impresszum','aszf','adatkezeles','cookie','kamerak','hazirend']) assert.match(f,new RegExp('href="#'+id+'"'));
@@ -15,4 +15,11 @@ test('each localized estate page has the same decorative footer and keeps cookie
   assert.match(css,/footer\.estate-footer::before\s*\{[^}]*pointer-events: none/);
   assert.match(css,/forced-colors: active/);
   assert.doesNotMatch(css,/url\(|@import|\bheight:.*v[hp]/);
+});
+
+test('footer menu marks are decorative, compact, and support high contrast',()=>{
+  const css=read('footer-design.css');
+  assert.match(css,/:is\(\.footer-col li, \.compliance-links\) > a::before\s*\{[^}]*content: ""[^}]*var\(--gold-lt\)[^}]*rotate\(45deg\)[^}]*pointer-events: none/);
+  assert.match(css,/border-color: LinkText/);
+  assert.doesNotMatch(css,/footer[^{}]*\.footer-contact[^{}]*::before/);
 });

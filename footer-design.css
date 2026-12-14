@@ -39,3 +39,38 @@ footer.estate-footer .footer-bottom p {
     display: none;
   }
 }
+
+/* Quiet gold navigation markers, kept out of the accessible label. */
+footer.estate-footer :is(.footer-col li, .compliance-links) > a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .55rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+footer.estate-footer :is(.footer-col li, .compliance-links) > a::before {
+  content: "";
+  flex: 0 0 .36rem;
+  inline-size: .36rem;
+  block-size: .36rem;
+  box-sizing: border-box;
+  border: 1px solid var(--gold-lt);
+  transform: translateY(-.1em) rotate(45deg);
+  opacity: .85;
+  pointer-events: none;
+}
+footer.estate-footer :is(.footer-col li, .compliance-links) > a:is(:hover, :focus-visible)::before {
+  opacity: 1;
+  background-color: var(--gold-lt);
+}
+@media (forced-colors: active) {
+  footer.estate-footer :is(.footer-col li, .compliance-links) > a::before {
+    border-color: LinkText;
+  }
+}
+footer.estate-footer .compliance-links > a {
+  align-items: center;
+}
+footer.estate-footer .compliance-links > a::before {
+  transform: rotate(45deg);
+}
