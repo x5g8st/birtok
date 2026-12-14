@@ -50,3 +50,12 @@ test('navigation and corresponding titles and descriptions use shared type roles
   }
   assert.doesNotMatch(concept,/\.hero p\.lead\{[^}]*font-size:1rem/);
 });
+
+test('desktop introductions start on the main rail without widening copy or moving mobile', () => {
+  const home=read('index.html');
+  assert.match(home,/\.container-narrow\{max-width:800px;margin:0 auto\}/);
+  assert.match(home,/@media \(min-width:1024px\)\{\s*#main-content \.container > \.container-narrow,\s*#main-content \.container > \.lang-content > \.container-narrow \{margin-inline-start:0;\}/);
+  for (const id of ['parad','elmenyek','helyszin','fontos','foglalas']) {
+    assert.match(home,new RegExp('<section id="'+id+'"[^>]*>\\s*<div class="container">\\s*<div class="[^"]*container-narrow'));
+  }
+});
