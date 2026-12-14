@@ -41,14 +41,14 @@ footer.estate-footer .footer-bottom p {
 }
 
 /* Quiet gold navigation markers, kept out of the accessible label. */
-footer.estate-footer :is(.footer-col li, .compliance-links) > a {
+footer.estate-footer :is(.footer-col li, .compliance-links) > :is(a, button.szasz-privacy-link) {
   display: inline-flex;
   align-items: baseline;
   gap: .55rem;
   max-width: 100%;
   overflow-wrap: anywhere;
 }
-footer.estate-footer :is(.footer-col li, .compliance-links) > a::before {
+footer.estate-footer :is(.footer-col li, .compliance-links) > :is(a, button.szasz-privacy-link)::before {
   content: "";
   flex: 0 0 .36rem;
   inline-size: .36rem;
@@ -59,18 +59,18 @@ footer.estate-footer :is(.footer-col li, .compliance-links) > a::before {
   opacity: .85;
   pointer-events: none;
 }
-footer.estate-footer :is(.footer-col li, .compliance-links) > a:is(:hover, :focus-visible)::before {
+footer.estate-footer :is(.footer-col li, .compliance-links) > :is(a, button.szasz-privacy-link):is(:hover, :focus-visible)::before {
   opacity: 1;
   background-color: var(--gold-lt);
 }
 @media (forced-colors: active) {
-  footer.estate-footer :is(.footer-col li, .compliance-links) > a::before {
+  footer.estate-footer :is(.footer-col li, .compliance-links) > :is(a, button.szasz-privacy-link)::before {
     border-color: LinkText;
   }
 }
-footer.estate-footer .compliance-links > a {
+footer.estate-footer .compliance-links > :is(a, button.szasz-privacy-link) {
   align-items: center;
 }
-footer.estate-footer .compliance-links > a::before {
+footer.estate-footer .compliance-links > :is(a, button.szasz-privacy-link)::before {
   transform: rotate(45deg);
 }
